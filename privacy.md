@@ -3,7 +3,7 @@ title: My OST privacy notice
 ---
 # Privacy notice
 
-Last updated: 11 December 2026. Version 1.
+Last updated: 12 December 2026. Version 2.
 
 My OST is run by Victor Cintron, trading as My OST, a sole trader in the UK ("we"). We are the data controller. Contact: privacy@myost.co.uk.
 
@@ -16,6 +16,10 @@ My OST is run by Victor Cintron, trading as My OST, a sole trader in the UK ("we
   add**. This can say something about your mental health, so we treat it as health data and ask for your explicit
   consent first.
 - **Friends**: who you're friends with, songs you send and get, invites, blocks, and reports you make.
+- **Feedback you send** from Settings, with the app version, iOS version and phone model.
+- **Tap counts, only if you say yes**: which features get used (for example "spun the dial" or "shared a card"), the
+  date and the app version, with a random number that stays on your phone. They're not linked to your account and
+  never include how your day went, your songs or your notes. You can turn this off in Settings at any time.
 
 We never collect your location, your contacts or advertising identifiers, and we never track you across other apps.
 
@@ -24,6 +28,8 @@ We never collect your location, your contacts or advertising identifiers, and we
 - To store your ratings and notes: your explicit consent (Article 9(2)(a)), which you give when you sign up. You can
   withdraw it by deleting your account. The app can't work without your ratings, so we can't keep the account
   without them.
+- To read your feedback and fix problems: our legitimate interest in making the app work well (Article 6(1)(f)).
+- To count taps: your consent (Article 6(1)(a)), asked once in the app and changeable in Settings.
 
 ## Who can see what
 - **Friends** see your display name, your song for the day, and a note only if you share that note. They never see
@@ -42,6 +48,8 @@ We never collect your location, your contacts or advertising identifiers, and we
 - Your account, days and notes: until you delete them or your account.
 - Backups: up to 7 days after deletion.
 - Reports you make: 12 months, then deleted.
+- Feedback: 12 months, or until you delete your account.
+- Tap counts: 12 months. Turning them off stops new counts and forgets the random number on your phone.
 - Sign-in logs: deleted when you delete your account.
 
 ## Your rights
