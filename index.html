@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My OST: the soundtrack to your life</title>
+<meta name="description" content="Spin a dial to rate your day, get a song that fits, and share your week as a mixtape. For iPhone.">
+<meta name="theme-color" content="#fbfaf6">
+<meta property="og:title" content="My OST">
+<meta property="og:description" content="Spin a dial, get a song for your day, share your week as a mixtape.">
+<meta property="og:image" content="https://myost.co.uk/img/card-riso-week.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='17' y='30' width='72' height='48' rx='6' fill='%23ff48b0'/%3E%3Crect x='13' y='26' width='72' height='48' rx='6' fill='%230078bf'/%3E%3Crect x='20' y='32' width='58' height='22' rx='3' fill='%23ff48b0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap">
+<style>
+:root {
+  --paper: #fbfaf6; --blue: #0078bf; --pink: #ff48b0; --white: #fff;
+  --font: "Bricolage Grotesque", system-ui, sans-serif;
+  --gutter: max(16px, env(safe-area-inset-left, 0px));
+}
+* { box-sizing: border-box; }
+html { color-scheme: light; overflow-x: clip; }
+body {
+  margin: 0; background: var(--paper); color: var(--blue);
+  font: 400 18px/1.5 var(--font); -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 10;
+  background: url(grain.png); opacity: .18; mix-blend-mode: multiply;
+}
+a { color: inherit; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--gutter); }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; border-radius: 4px; }
+
+/* Riso pieces from the app */
+.print { box-shadow: 6px 6px 0 var(--pink); }
+.heading { font-weight: 800; font-size: clamp(30px, 5vw, 48px); line-height: 1; letter-spacing: -.02em; margin: 0 0 12px; }
+.heading::after { content: ""; display: block; width: 64px; height: 8px; margin-top: 14px; background: var(--pink); transform: skewX(-12deg); }
+.label { font-weight: 800; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; }
+
+/* Top bar */
+header.bar { display: flex; justify-content: space-between; align-items: center; padding-top: 24px; }
+.mark { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; text-decoration: none; letter-spacing: -.02em; }
+.mark svg { width: 44px; height: 44px; }
+.sticker {
+  display: inline-block; padding: 6px 14px; background: var(--blue); color: var(--white);
+  font-weight: 800; font-size: 14px; border-radius: 999px; transform: rotate(-4deg); box-shadow: 3px 3px 0 var(--pink);
+}
+
+/* Hero */
+.hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; padding: 40px 0 120px; }
+.hero h1 {
+  font-weight: 800; margin: 0; letter-spacing: -.045em; line-height: .86;
+  font-size: clamp(76px, 15vw, 176px);
+}
+.hero h1 .tag {
+  display: inline-block; margin-top: 18px; padding: 8px 18px 12px; background: var(--blue); color: var(--white);
+  font-size: clamp(22px, 3.4vw, 36px); letter-spacing: -.01em; line-height: 1; transform: rotate(-2deg); box-shadow: 5px 5px 0 var(--pink);
+}
+.lede { font-size: clamp(19px, 2.2vw, 23px); max-width: 32ch; margin: 32px 0 36px; }
+.get { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+.store {
+  display: inline-flex; align-items: center; gap: 12px; padding: 16px 30px; border-radius: 999px;
+  background: var(--blue); color: var(--white); text-decoration: none; font-weight: 800; font-size: 19px;
+  box-shadow: 5px 5px 0 var(--pink); transition: transform .15s, box-shadow .15s;
+}
+.store:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--pink); }
+.store:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--pink); }
+.store svg { width: 22px; height: 22px; flex: none; }
+.store small { display: block; font-weight: 400; font-size: 13px; opacity: .9; line-height: 1.1; }
+.store span { line-height: 1.15; }
+
+/* Ticket with the QR code */
+.ticket {
+  position: relative; display: grid; grid-template-columns: 112px auto; gap: 16px; align-items: center;
+  padding: 14px 20px 14px 14px; background: var(--white); border: 2px solid var(--blue); border-radius: 14px; box-shadow: 5px 5px 0 var(--pink);
+}
+.ticket img { width: 112px; height: 112px; display: block; image-rendering: pixelated; }
+.ticket p { text-align: left; margin: 0; font-size: 15px; line-height: 1.3; max-width: 13ch; }
+.ticket p strong { display: block; font-size: 17px; }
+
+/* Fan of cards */
+.fan { display: grid; justify-items: center; padding: 48px 0; }
+.fan figure { grid-area: 1 / 1; margin: 0; width: 54%; transition: transform .4s cubic-bezier(.2, .8, .2, 1); }
+.fan img { width: 100%; height: auto; display: block; border-radius: 10px; box-shadow: 8px 8px 0 var(--pink); border: 2px solid var(--blue); }
+.fan figure:nth-child(1) { transform: translate(-62%, 5%) rotate(-9deg); }
+.fan figure:nth-child(2) { transform: translate(62%, 7%) rotate(8deg); }
+.fan figure:nth-child(3) { transform: rotate(-1deg); z-index: 2; }
+.fan:hover figure:nth-child(1) { transform: translate(-70%, 3%) rotate(-13deg); }
+.fan:hover figure:nth-child(2) { transform: translate(70%, 5%) rotate(12deg); }
+
+/* Steps */
+section { padding: 72px 0; }
+.steps-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 40px; }
+.steps-head p { margin: 0; max-width: 38ch; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.step { background: var(--white); border: 2px solid var(--blue); border-radius: 18px; padding: 28px; display: grid; gap: 14px; align-content: start; }
+.step .num { font-weight: 800; font-size: 56px; line-height: 1; letter-spacing: -.04em; }
+.step h3 { margin: 0; font-weight: 800; font-size: 26px; letter-spacing: -.02em; line-height: 1.1; }
+.step p { margin: 0; }
+.step svg { width: 100%; height: 120px; }
+
+/* Crates strip */
+.crates { overflow: hidden; background: var(--blue); color: var(--white); transform: rotate(-1.5deg); margin: 0 -16px; box-shadow: 0 8px 0 var(--pink); }
+.crates ul { display: flex; gap: 40px; margin: 0; padding: 18px 0; list-style: none; white-space: nowrap; width: max-content; animation: roll 40s linear infinite; }
+.crates li { font-weight: 800; font-size: clamp(22px, 3vw, 32px); letter-spacing: -.01em; display: flex; align-items: center; gap: 40px; }
+.crates li::after { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--pink); }
+@keyframes roll { to { transform: translateX(-50%); } }
+
+/* Promises */
+.promises { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+.promises ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.promises li { display: grid; grid-template-columns: 56px 1fr; gap: 12px; padding: 18px 0; border-top: 2px dashed var(--blue); }
+.promises li:last-child { border-bottom: 2px dashed var(--blue); }
+.promises li b { font-weight: 800; font-size: 15px; letter-spacing: .08em; padding-top: 3px; }
+.promises .day { position: relative; }
+.promises .day img { width: min(100%, 280px); box-shadow: 8px 8px 0 var(--pink); display: block; margin: 0 auto; border-radius: 10px; border: 2px solid var(--blue); transform: rotate(3deg); }
+.help { margin-top: 32px; padding: 20px 24px; border: 2px solid var(--blue); border-radius: 16px; background: var(--white); font-size: 16px; }
+.help strong { font-weight: 800; }
+
+/* Final call */
+.final { text-align: center; padding: 104px 0 72px; }
+.final .heading { font-size: clamp(40px, 8vw, 88px); }
+.final .heading::after { margin: 18px auto 0; width: 96px; }
+.final p { margin: 0 auto 36px; max-width: 34ch; }
+.final .get { justify-content: center; }
+
+footer { padding: 32px 0 48px; border-top: 2px solid var(--blue); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 15px; }
+footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
+footer a { text-underline-offset: 3px; }
+
+/* Phones: QR is pointless on the phone itself */
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; padding: 32px 0 64px; gap: 24px; }
+  .fan { padding: 16px 0 40px; } .fan figure { width: 50%; }
+  .steps, .promises { grid-template-columns: 1fr; }
+  .promises { gap: 40px; }
+  section { padding: 64px 0; }
+}
+@media (hover: none), (max-width: 860px) { .ticket { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <a class="mark" href="/" aria-label="My OST home">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><rect x="17" y="30" width="72" height="48" rx="6" fill="#ff48b0"/><rect x="13" y="26" width="72" height="48" rx="6" fill="#0078bf"/><rect x="20" y="32" width="58" height="22" rx="3" fill="#ff48b0"/><circle cx="36" cy="43" r="6" fill="#fbfaf6"/><circle cx="62" cy="43" r="6" fill="#fbfaf6"/><circle cx="36" cy="43" r="2.2" fill="#0078bf"/><circle cx="62" cy="43" r="2.2" fill="#0078bf"/><path d="M30 74 L34 62 L64 62 L68 74 Z" fill="#fbfaf6"/></svg>
+      my ost
+    </a>
+    <span class="sticker">Coming soon</span>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1>my ost<br><span class="tag">the soundtrack to your life</span></h1>
+        <p class="lede">Spin a dial to rate your day. Get a song that fits. On Sunday, your week turns into a mixtape you can share.</p>
+        <div class="get">
+          <a class="store" href="/get">
+            <span><small>Coming soon to the</small>App Store</span>
+          </a>
+          <div class="ticket">
+            <img src="qr.svg" alt="QR code that opens My OST on the App Store">
+            <p><strong>On your laptop?</strong>Scan with your iPhone camera.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="fan" aria-label="Three share card styles: riso, hi-fi and late-night radio">
+        <figure><img src="img/card-hifi-week.jpg" alt="Hi-fi mixtape card listing a week of songs" width="405" height="720"></figure>
+        <figure><img src="img/card-radio-week.jpg" alt="Late-night radio mixtape card listing a week of songs" width="405" height="720"></figure>
+        <figure><img src="img/card-riso-week.jpg" alt="Riso mixtape card listing seven songs from Monday to Sunday" width="405" height="720"></figure>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="crates" aria-hidden="true">
+  <ul>
+    <li>binfire</li><li>rough</li><li>alright</li><li>good</li><li>best day ever</li><li>binfire</li><li>rough</li><li>alright</li><li>good</li><li>best day ever</li><li>binfire</li><li>rough</li><li>alright</li><li>good</li><li>best day ever</li><li>binfire</li><li>rough</li><li>alright</li><li>good</li><li>best day ever</li>
+  </ul>
+</div>
+
+<div class="wrap">
+  <section aria-labelledby="how">
+    <div class="steps-head">
+      <h2 class="heading" id="how">How it works</h2>
+      <p>Ten seconds a day. No feed, no likes, no strangers.</p>
+    </div>
+    <ol class="steps">
+      <li class="step">
+        <span class="num">01</span>
+        <svg viewBox="0 0 200 120" aria-hidden="true"><path d="M24 108 A76 76 0 0 1 176 108" fill="none" stroke="#ff48b0" stroke-width="18" transform="translate(5 5)"/><path d="M24 108 A76 76 0 0 1 176 108" fill="none" stroke="#0078bf" stroke-width="18"/><line x1="100" y1="108" x2="146" y2="58" stroke="#0078bf" stroke-width="8" stroke-linecap="round"/><circle cx="100" cy="108" r="12" fill="#0078bf"/></svg>
+        <h3>Spin the dial</h3>
+        <p>From binfire to best day ever. On a bad one, choose: wallow in it or lift it up.</p>
+      </li>
+      <li class="step">
+        <span class="num">02</span>
+        <svg viewBox="0 0 200 120" aria-hidden="true"><rect x="40" y="14" width="96" height="96" rx="8" fill="#ff48b0" transform="translate(6 6)"/><rect x="40" y="14" width="96" height="96" rx="8" fill="#0078bf"/><circle cx="88" cy="62" r="30" fill="#fbfaf6"/><circle cx="88" cy="62" r="8" fill="#0078bf"/><path d="M150 30 v52 a12 12 0 1 1 -6 -10 V38 l30 -8 v40 a12 12 0 1 1 -6 -10 V24 z" fill="#0078bf"/></svg>
+        <h3>Get your song</h3>
+        <p>A track that fits the day, ready to play in the music app you already use.</p>
+      </li>
+      <li class="step">
+        <span class="num">03</span>
+        <svg viewBox="0 0 200 120" aria-hidden="true"><rect x="38" y="24" width="124" height="80" rx="10" fill="#ff48b0" transform="translate(6 6)"/><rect x="38" y="24" width="124" height="80" rx="10" fill="#0078bf"/><rect x="52" y="34" width="96" height="34" rx="5" fill="#ff48b0"/><circle cx="78" cy="51" r="10" fill="#fbfaf6"/><circle cx="122" cy="51" r="10" fill="#fbfaf6"/><path d="M68 104 L74 84 L126 84 L132 104 Z" fill="#fbfaf6"/></svg>
+        <h3>Share your mixtape</h3>
+        <p>Every Sunday, seven days become one card. Post it to your story, or keep it.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="yours" class="promises">
+    <div>
+      <h2 class="heading" id="yours">Your days stay yours</h2>
+      <ul>
+        <li><b>01</b><span>Friends see your songs, never your rating.</span></li>
+        <li><b>02</b><span>Notes are private unless you choose to share one.</span></li>
+        <li><b>03</b><span>No ads, no tracking, no location. Stored on servers in London.</span></li>
+        <li><b>04</b><span>Download everything, or delete your account, any time.</span></li>
+      </ul>
+      <p class="help"><strong>Rough few days?</strong> My OST isn't a crisis service. You can call Samaritans free, any time, on <a href="tel:116123">116&nbsp;123</a>.</p>
+    </div>
+    <div class="day">
+      <img src="img/card-riso-day.jpg" alt="Riso day card showing one song" width="405" height="720" loading="lazy">
+    </div>
+  </section>
+
+  <div class="final">
+    <h2 class="heading">Press play on today</h2>
+    <p>On iPhone. For ages 18 and over in the UK.</p>
+    <div class="get">
+      <a class="store" href="/get">
+        <span><small>Coming soon to the</small>App Store</span>
+      </a>
+      <div class="ticket">
+        <img src="qr.svg" alt="QR code that opens My OST on the App Store">
+        <p><strong>On your laptop?</strong>Scan with your iPhone camera.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>© 2026 My OST</span>
+    <nav aria-label="Legal"><a href="/privacy">Privacy notice</a><a href="/terms">Terms of use</a><a href="mailto:privacy@myost.co.uk">Contact</a></nav>
+  </footer>
+</div>
+</body>
+</html>
