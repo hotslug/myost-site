@@ -3,7 +3,7 @@ title: My OST terms of use
 ---
 # Terms of use
 
-Last updated: 11 December 2026.
+Last updated: 13 December 2026.
 
 My OST is run by Victor Cintron, trading as My OST, a sole trader in the UK. Contact: privacy@myost.co.uk.
 
@@ -20,8 +20,7 @@ someone else, or spam. You can report and block any friend in the app. We read e
 that break these rules.
 
 ## Your content
-Your notes are yours. You let us store them so the app can show them to you, and to friends when you choose to
-share one.
+Your notes are yours. You let us store them so the app can show them to you. Nobody else sees them.
 
 ## Music
 Songs open in your music app. Covers and previews come from Apple. We don't own the music.

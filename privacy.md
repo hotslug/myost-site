@@ -3,7 +3,7 @@ title: My OST privacy notice
 ---
 # Privacy notice
 
-Last updated: 12 December 2026. Version 2.
+Last updated: 13 December 2026. Version 3.
 
 My OST is run by Victor Cintron, trading as My OST, a sole trader in the UK ("we"). We are the data controller. Contact: privacy@myost.co.uk.
 
@@ -32,8 +32,7 @@ We never collect your location, your contacts or advertising identifiers, and we
 - To count taps: your consent (Article 6(1)(a)), asked once in the app and changeable in Settings.
 
 ## Who can see what
-- **Friends** see your display name, your song for the day, and a note only if you share that note. They never see
-  your ratings.
+- **Friends** see your display name and your song for the day. They never see your ratings or your notes.
 - **Nobody else** in the app can find you. Friends join by invite code only.
 - **Share cards** are made on your phone. They only leave it when you choose to share them, and then the app you
   share to (for example Instagram) gets that image.
