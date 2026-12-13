@@ -3,7 +3,7 @@ title: My OST privacy notice
 ---
 # Privacy notice
 
-Last updated: 13 December 2026. Version 3.
+Last updated: 13 December 2026. Version 4.
 
 My OST is run by Victor Cintron, trading as My OST, a sole trader in the UK ("we"). We are the data controller. Contact: privacy@myost.co.uk.
 
@@ -50,6 +50,7 @@ We never collect your location, your contacts or advertising identifiers, and we
 - Feedback: 12 months, or until you delete your account.
 - Tap counts: 12 months. Turning them off stops new counts and forgets the random number on your phone.
 - Sign-in logs: deleted when you delete your account.
+- Sign-in emails: Resend keeps a copy of each one (your email address and the code) for 30 days, then deletes it.
 
 ## Your rights
 You can download all your data and delete your account at any time in **Settings**. You can also ask us to access,
