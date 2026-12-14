@@ -3,7 +3,7 @@ title: My OST privacy notice
 ---
 # Privacy notice
 
-Last updated: 14 December 2026. Version 5.
+Last updated: 14 December 2026. Version 6.
 
 My OST is run by Victor Cintron, trading as My OST, a sole trader in the UK ("we"). We are the data controller, registered with the Information Commissioner's Office as ZC328884. Contact: privacy@myost.co.uk.
 
@@ -23,6 +23,10 @@ My OST is run by Victor Cintron, trading as My OST, a sole trader in the UK ("we
     service identifies the song from an audio fingerprint (a summary of the sound, not a recording). Nothing is
     recorded or kept.
 - **Friends**: who you're friends with, songs you send and get, invites, blocks, and reports you make.
+- **Your phone's notification address, only if you turn notifications on**: a code from Apple that lets us send
+  "Sam sent you a song" or "Sam is now your friend" to your phone, and which of those you want. Notifications never
+  mention how your day went, your notes or your songs. The address is deleted when you sign out or delete your
+  account. The daily reminder is set up on your phone and sends us nothing.
 - **Feedback you send** from Settings, with the app version, iOS version and phone model.
 - **Tap counts, only if you say yes**: which features get used (for example "spun the dial" or "shared a card"), the
   date and the app version, with a random number that stays on your phone. They're not linked to your account and
@@ -37,6 +41,8 @@ We never collect your location, your contacts or advertising identifiers, and we
   without them.
 - To read your feedback and fix problems: our legitimate interest in making the app work well (Article 6(1)(f)).
 - To count taps: your consent (Article 6(1)(a)), asked once in the app and changeable in Settings.
+- To send notifications: your consent (Article 6(1)(a)), given through iPhone's own prompt and changeable in Settings
+  or in iPhone Settings.
 
 ## Who can see what
 - **Friends** see your display name and your song for the day. They never see your ratings or your notes.
@@ -51,7 +57,8 @@ We never collect your location, your contacts or advertising identifiers, and we
 - **Resend** sends sign-in emails. Resend is a US company, so your email address may be transferred to the US under
   the UK's approved safeguards.
 - **Apple** serves song covers and 30-second previews straight to your phone, runs the App Store, and identifies
-  songs you catch with Shazam (it gets only the audio fingerprint), and answers song searches.
+  songs you catch with Shazam (it gets only the audio fingerprint), and answers song searches. If you turn
+  notifications on, Apple's push service delivers them (it gets your phone's address and the notification text).
 
 ## How long we keep it
 - Your account, days and notes: until you delete them or your account.
