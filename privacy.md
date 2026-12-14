@@ -3,9 +3,9 @@ title: My OST privacy notice
 ---
 # Privacy notice
 
-Last updated: 13 December 2026. Version 4.
+Last updated: 14 December 2026. Version 4.
 
-My OST is run by Victor Cintron, trading as My OST, a sole trader in the UK ("we"). We are the data controller. Contact: privacy@myost.co.uk.
+My OST is run by Victor Cintron, trading as My OST, a sole trader in the UK ("we"). We are the data controller, registered with the Information Commissioner's Office as ZC328884. Contact: privacy@myost.co.uk.
 
 ## What we collect
 - **Your email address**, to sign you in with a one-time code.
