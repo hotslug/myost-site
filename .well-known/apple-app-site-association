@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["N2TMYBVX32.com.hotslug.myost"],
+        "components": [
+          { "/": "/invite", "comment": "Invite links: the code is in the fragment" },
+          { "/": "/invite/" }
+        ]
+      }
+    ]
+  }
+}

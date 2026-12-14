@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>You're invited to My OST</title>
+<meta name="theme-color" content="#fbfaf6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='17' y='30' width='72' height='48' rx='6' fill='%23ff48b0'/%3E%3Crect x='13' y='26' width='72' height='48' rx='6' fill='%230078bf'/%3E%3Crect x='20' y='32' width='58' height='22' rx='3' fill='%23ff48b0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap">
+<style>
+:root { --paper: #fbfaf6; --blue: #0078bf; --pink: #ff48b0; --white: #fff; --font: "Bricolage Grotesque", system-ui, sans-serif; }
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+body { margin: 0; background: var(--paper); color: var(--blue); font: 400 18px/1.5 var(--font); -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0; pointer-events: none; background: url(grain.png); opacity: .18; mix-blend-mode: multiply; }
+main { max-width: 520px; margin: 0 auto; padding: 32px 16px 64px; }
+a { color: inherit; }
+.mark { display: inline-block; font-weight: 800; font-size: 22px; line-height: .95; letter-spacing: -.02em; text-decoration: none; }
+h1 { font-weight: 800; font-size: clamp(32px, 8vw, 44px); line-height: 1.02; letter-spacing: -.02em; margin: 36px 0 12px; }
+h1::after { content: ""; display: block; width: 64px; height: 8px; margin-top: 14px; background: var(--pink); border-radius: 4px; }
+h2 { font-weight: 800; font-size: 20px; margin: 36px 0 6px; }
+.ticket { margin: 28px 0 8px; padding: 18px 20px; background: var(--white); border: 2px solid var(--blue); border-radius: 16px; box-shadow: 6px 6px 0 var(--pink); transform: rotate(-1.5deg); }
+.label { font-weight: 800; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+.code { font-weight: 800; font-size: clamp(36px, 11vw, 48px); letter-spacing: .02em; margin: 4px 0 14px; user-select: all; }
+button { font: 800 17px var(--font); color: var(--white); background: var(--blue); border: 0; border-radius: 999px; padding: 14px 28px; width: 100%; box-shadow: 4px 4px 0 var(--pink); cursor: pointer; }
+button:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--pink); }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+ol { padding-left: 1.3em; margin: 6px 0; }
+li { margin: 4px 0; }
+.small { font-size: 15px; }
+[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <a class="mark" href="/">my<br>OST</a>
+  <h1>You're invited to My OST</h1>
+  <p>A friend wants to swap daily songs with you. Each day you spin a dial for how it went and get a song for it. Friends see your song, never how your day went.</p>
+
+  <div id="has-code" hidden>
+    <div class="ticket">
+      <div class="label">Your friend's code</div>
+      <div class="code" id="code"></div>
+      <button id="copy" type="button">Copy code</button>
+    </div>
+    <p class="small">Works once, for 7 days from when your friend made it.</p>
+  </div>
+  <p id="no-code" hidden>This link is missing its invite code. Ask your friend to send it again.</p>
+
+  <h2>Got My OST?</h2>
+  <p>Open it, go to <strong>Friends</strong>, paste the code under "Got a code from a friend?" and tap <strong>Add friend</strong>.</p>
+
+  <h2>Not got it yet?</h2>
+  <p>My OST is being tested on iPhone with a small group. It's for people aged 18 and over.</p>
+  <ol>
+    <li>Ask your friend to add you as a tester. You'll get an email from TestFlight.</li>
+    <li>Install the free TestFlight app, then tap the link in that email to install My OST.</li>
+    <li>Sign up, go to <strong>Friends</strong> and paste the code.</li>
+  </ol>
+  <p class="small">Your code stays on this page: it's after the # in the link, so it's never sent to our website. <a href="/privacy">How we use your data</a>.</p>
+</main>
+<script>
+  // Same rules as the app: 8 letters and numbers, no look-alikes (0, O, 1, I).
+  const raw = decodeURIComponent(location.hash.slice(1)).toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const ok = /^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{8}$/.test(raw);
+  const shown = ok ? raw.slice(0, 4) + "-" + raw.slice(4) : "";
+  document.getElementById(ok ? "has-code" : "no-code").hidden = false;
+  document.getElementById("code").textContent = shown;
+  const copy = document.getElementById("copy");
+  copy.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(shown); copy.textContent = "Copied"; }
+    catch { copy.textContent = "Press and hold the code to copy"; }
+  });
+</script>
+</body>
+</html>

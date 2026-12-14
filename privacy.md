@@ -40,7 +40,9 @@ We never collect your location, your contacts or advertising identifiers, and we
 
 ## Who can see what
 - **Friends** see your display name and your song for the day. They never see your ratings or your notes.
-- **Nobody else** in the app can find you. Friends join by invite code only.
+- **Nobody else** in the app can find you. Friends join by invite code only, typed in or from an invite link
+  (`myost.co.uk/invite#…`). The code sits after the `#`, so it's never sent to our website, and adding a friend
+  always takes a tap.
 - **Share cards** are made on your phone. They only leave it when you choose to share them, and then the app you
   share to (for example Instagram) gets that image.
 

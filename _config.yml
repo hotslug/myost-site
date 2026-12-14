@@ -1,2 +1,3 @@
 title: My OST
 description: The soundtrack to your life.
+include: [".well-known"]
