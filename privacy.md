@@ -3,7 +3,7 @@ title: My OST privacy notice
 ---
 # Privacy notice
 
-Last updated: 14 December 2026. Version 4.
+Last updated: 14 December 2026. Version 5.
 
 My OST is run by Victor Cintron, trading as My OST, a sole trader in the UK ("we"). We are the data controller, registered with the Information Commissioner's Office as ZC328884. Contact: privacy@myost.co.uk.
 
@@ -15,6 +15,10 @@ My OST is run by Victor Cintron, trading as My OST, a sole trader in the UK ("we
 - **How you rate each day** (and whether you chose "wallow" or "lift me up"), the song you got, and **any notes you
   add**. This can say something about your mental health, so we treat it as health data and ask for your explicit
   consent first.
+- **Songs you catch, only if you use "Heard a song?"**: when you tap it, the app listens through your microphone for
+  up to 15 seconds and Apple's Shazam service identifies the song from an audio fingerprint (a summary of the sound,
+  not a recording). Nothing is recorded or kept. If you add the song to your day, we keep its title, artist, cover and
+  Apple Music link with that day. Only you see it.
 - **Friends**: who you're friends with, songs you send and get, invites, blocks, and reports you make.
 - **Feedback you send** from Settings, with the app version, iOS version and phone model.
 - **Tap counts, only if you say yes**: which features get used (for example "spun the dial" or "shared a card"), the
@@ -41,7 +45,8 @@ We never collect your location, your contacts or advertising identifiers, and we
 - **Supabase** stores your data in London.
 - **Resend** sends sign-in emails. Resend is a US company, so your email address may be transferred to the US under
   the UK's approved safeguards.
-- **Apple** serves song covers and 30-second previews straight to your phone, and runs the App Store.
+- **Apple** serves song covers and 30-second previews straight to your phone, runs the App Store, and identifies
+  songs you catch with Shazam (it gets only the audio fingerprint).
 
 ## How long we keep it
 - Your account, days and notes: until you delete them or your account.
