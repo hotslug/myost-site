@@ -16,10 +16,8 @@ My OST is run by Victor Cintron, trading as My OST, a sole trader in the UK ("we
   add**. This can say something about your mental health, so we treat it as health data and ask for your explicit
   consent first.
 - **A song you add to your day, only if you use "Add a song you heard"**: its title, artist, cover and link, kept with
-  that day. Only you see it. You can find it three ways:
+  that day. Only you see it. You can find it two ways:
   - **Search**: the words you type go to Apple's public music catalogue to find the song.
-  - **What's playing in Apple Music**: with your permission, the app reads the song playing in Apple's Music app on
-    your phone, only when you tap that button.
   - **Catch it from the room**: the app listens through your microphone for up to 15 seconds and Apple's Shazam
     service identifies the song from an audio fingerprint (a summary of the sound, not a recording). Nothing is
     recorded or kept.
