@@ -19,7 +19,7 @@ My OST is run by Victor Cintron, trading as My OST, a sole trader in the UK ("we
   you search for or catch. It's then your song for the day, so friends see it like any daily song. You can find it two
   ways:
   - **Search**: the words you type go to Apple's public music catalogue to find the song.
-  - **Catch it from the room**: the app listens through your microphone for up to 15 seconds and Apple's Shazam
+  - **Listen and find it**: the app listens through your microphone for up to 15 seconds and Apple's Shazam
     service identifies the song from an audio fingerprint (a summary of the sound, not a recording). Nothing is
     recorded or kept.
 - **Friends**: who you're friends with, songs you send and get, invites, blocks, and reports you make.
