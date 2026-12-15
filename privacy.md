@@ -3,7 +3,7 @@ title: My OST privacy notice
 ---
 # Privacy notice
 
-Last updated: 15 December 2026. Version 10.
+Last updated: 15 December 2026. Version 11.
 
 My OST is run by Victor Cintron, trading as My OST, a sole trader in the UK ("we"). We are the data controller, registered with the Information Commissioner's Office as ZC328884. Contact: privacy@myost.co.uk.
 
@@ -40,6 +40,8 @@ My OST is run by Victor Cintron, trading as My OST, a sole trader in the UK ("we
   never include how your day went, your songs or your notes. You can turn this off in Settings at any time.
 
 We never collect your location, your contacts or advertising identifiers, and we never track you across other apps.
+If you turn on **Lock My OST**, iPhone checks your Face ID, Touch ID or passcode and only tells the app yes or no;
+we never see your face or passcode.
 
 ## Why, and our legal basis
 - To run the app for you: the contract between us (UK GDPR Article 6(1)(b)).
