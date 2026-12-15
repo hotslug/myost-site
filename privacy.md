@@ -3,7 +3,7 @@ title: My OST privacy notice
 ---
 # Privacy notice
 
-Last updated: 15 December 2026. Version 7.
+Last updated: 15 December 2026. Version 8.
 
 My OST is run by Victor Cintron, trading as My OST, a sole trader in the UK ("we"). We are the data controller, registered with the Information Commissioner's Office as ZC328884. Contact: privacy@myost.co.uk.
 
@@ -19,8 +19,8 @@ My OST is run by Victor Cintron, trading as My OST, a sole trader in the UK ("we
   song isn't given to you again. We only ever look at totals for songs at least 5 people have voted on, to spot
   songs that don't belong.
 - **A song you pick for your day, only if you choose to**: instead of the dial's song, you can make today's song one
-  you search for or catch. It's then your song for the day, so friends see it like any daily song. You can find it two
-  ways:
+  you search for or catch. It's then your song for the day, so friends see it like any daily song. To choose songs for
+  the library we may look at how many people picked a song, only once 5 or more have. You can find it two ways:
   - **Search**: the words you type go to Apple's public music catalogue to find the song.
   - **Listen and find it**: the app listens through your microphone for up to 15 seconds and Apple's Shazam
     service identifies the song from an audio fingerprint (a summary of the sound, not a recording). Nothing is
