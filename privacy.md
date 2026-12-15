@@ -3,7 +3,7 @@ title: My OST privacy notice
 ---
 # Privacy notice
 
-Last updated: 14 December 2026. Version 6.
+Last updated: 15 December 2026. Version 7.
 
 My OST is run by Victor Cintron, trading as My OST, a sole trader in the UK ("we"). We are the data controller, registered with the Information Commissioner's Office as ZC328884. Contact: privacy@myost.co.uk.
 
@@ -15,6 +15,9 @@ My OST is run by Victor Cintron, trading as My OST, a sole trader in the UK ("we
 - **How you rate each day** (and whether you chose "wallow" or "lift me up"), the song you got, and **any notes you
   add**. This can say something about your mental health, so we treat it as health data and ask for your explicit
   consent first.
+- **👍 or 👎 on your day's song, only if you tap one.** It's private like your notes: friends never see it. A 👎
+  song isn't given to you again. We only ever look at totals for songs at least 5 people have voted on, to spot
+  songs that don't belong.
 - **A song you pick for your day, only if you choose to**: instead of the dial's song, you can make today's song one
   you search for or catch. It's then your song for the day, so friends see it like any daily song. You can find it two
   ways:
