@@ -130,8 +130,91 @@ footer { padding: 32px 0 48px; border-top: 2px solid var(--blue); display: flex;
 footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
 footer a { text-underline-offset: 3px; }
 
+
+/* Try the dial */
+.try { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 56px; align-items: center; }
+.try .intro { grid-column: 1 / -1; margin-bottom: 0; }
+.dialbox { display: grid; justify-items: center; gap: 10px; }
+.dial { width: min(100%, 520px); touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; overflow: visible; }
+.dial.dragging { cursor: grabbing; }
+.dial:focus { outline: none; }
+.dial:focus-visible .disc-face { stroke: var(--blue); stroke-width: 6; }
+.dial .needle-g { transform-box: view-box; transform-origin: 200px 200px; transition: transform .55s cubic-bezier(.34, 1.56, .64, 1); }
+.dial.dragging .needle-g { transition: none; }
+.dial text { font: 800 21px var(--font); fill: var(--blue); transition: fill .2s; }
+.dial text.on { fill: var(--pink); }
+.mood {
+  display: inline-block; padding: 8px 18px; background: var(--blue); color: var(--white); font-weight: 800;
+  font-size: clamp(22px, 3vw, 30px); transform: rotate(-3deg); box-shadow: 5px 5px 0 var(--pink); text-align: center;
+}
+.modes { display: flex; gap: 12px; }
+.modes.off { visibility: hidden; }
+.modes button, .again {
+  font: 800 17px var(--font); color: var(--blue); background: var(--white); border: 2px solid var(--blue);
+  border-radius: 12px; padding: 10px 18px; cursor: pointer; box-shadow: 4px 4px 0 var(--pink); transition: transform .12s, box-shadow .12s;
+}
+.modes button[aria-pressed="true"] { background: var(--blue); color: var(--white); }
+.modes button:active, .again:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--pink); }
+.songcard { display: grid; gap: 26px; justify-items: start; perspective: 1000px; }
+.tix {
+  display: grid; grid-template-columns: 132px 1fr; gap: 20px; align-items: center; width: 100%; max-width: 480px;
+  padding: 18px; background: var(--white); border: 2px solid var(--blue); border-radius: 18px; box-shadow: 7px 7px 0 var(--pink);
+  transform: rotate(-1.5deg);
+}
+.tix .label { font-size: 12px; }
+.tix h3 { margin: 6px 0 4px; font-weight: 800; font-size: clamp(24px, 3vw, 32px); line-height: 1.05; letter-spacing: -.02em; }
+.tix p { margin: 0; }
+.again { border-radius: 999px; padding: 14px 28px; background: var(--blue); color: var(--white); font-size: 19px; }
+
+/* Record sleeves: riso colour blocks with a record peeking out, never real artwork */
+.sleeve {
+  position: relative; flex: none; width: 132px; height: 132px; border-radius: 8px; overflow: hidden;
+  display: flex; align-items: flex-end; padding: 10px; color: var(--ink, var(--white)); font: 800 16px/1.02 var(--font); letter-spacing: -.01em;
+  background: var(--c, var(--blue));
+}
+.sleeve::before {
+  content: ""; position: absolute; width: 104%; aspect-ratio: 1; border-radius: 50%; right: -52%; top: -26%;
+  background: radial-gradient(circle, var(--paper) 0 8%, var(--k, var(--pink)) 8% 28%, rgba(0,0,0,.18) 28% 29.5%, var(--k, var(--pink)) 29.5% 100%);
+  mix-blend-mode: multiply;
+}
+.sleeve span { position: relative; text-wrap: balance; }
+.river { display: grid; gap: 18px; padding: 8px 0; overflow: hidden; }
+.river .row { display: flex; gap: 18px; width: max-content; }
+.river .sleeve { width: 172px; height: 172px; font-size: 20px; transform: rotate(var(--r, 0deg)); }
+
+/* Motion. Entrances are plain CSS so they can't get stuck; nothing below the hero is ever hidden. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 .w { animation: pop .8s cubic-bezier(.34, 1.56, .64, 1) backwards; }
+  .hero h1 .w + .w { animation-delay: .09s; }
+  .hero h1 .tag { animation: slap .7s cubic-bezier(.34, 1.56, .64, 1) .3s backwards; }
+  .hero .lede { animation: rise .7s cubic-bezier(.2, .8, .2, 1) .45s backwards; }
+  .hero .get { animation: rise .7s cubic-bezier(.2, .8, .2, 1) .55s backwards; }
+  .fan img { animation: deal 1s cubic-bezier(.34, 1.3, .64, 1) backwards; }
+  .fan figure:nth-child(1) img { animation-delay: .25s; }
+  .fan figure:nth-child(2) img { animation-delay: .37s; }
+  .fan figure:nth-child(3) img { animation-delay: .49s; }
+  .disc { animation: spin 3s linear infinite; }
+  .reel { animation: spin 2.4s linear infinite; }
+  .river .row { animation: roll 70s linear infinite; }
+  .river .row + .row { animation-direction: reverse; }
+}
+@keyframes pop { from { opacity: 0; transform: translateY(80px) rotate(6deg); } }
+@keyframes slap { from { opacity: 0; transform: scale(1.6) rotate(-14deg); } }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes deal { from { opacity: 0; transform: translateY(260px) rotate(-25deg) scale(.8); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+.hero h1 .w { display: inline-block; }
+.fan figure { perspective: 900px; }
+.fan img { will-change: transform; }
+.needle { transform-box: view-box; transform-origin: 100px 108px; }
+.disc { transform-box: fill-box; transform-origin: center; }
+.reel { transform-box: fill-box; transform-origin: center; }
+
 /* Phones: QR is pointless on the phone itself */
 @media (max-width: 860px) {
+  .try { grid-template-columns: 1fr; gap: 28px; }
+  .songcard { justify-items: center; }
+  .river .sleeve { width: 128px; height: 128px; font-size: 16px; }
   .hero { grid-template-columns: 1fr; padding: 32px 0 64px; gap: 24px; }
   .fan { padding: 16px 0 40px; } .fan figure { width: 50%; }
   .steps, .promises { grid-template-columns: 1fr; }
@@ -157,7 +240,7 @@ footer a { text-underline-offset: 3px; }
   <main>
     <div class="hero">
       <div>
-        <h1>my OST<br><span class="tag">the soundtrack to your life</span></h1>
+        <h1><span class="w">my</span> <span class="w">OST</span><br><span class="tag">the soundtrack to your life</span></h1>
         <p class="lede">Spin a dial to rate your day. Get a song that fits. On Sunday, your week turns into a mixtape you can share.</p>
         <div class="get">
           <a class="store" href="/get">
@@ -170,9 +253,9 @@ footer a { text-underline-offset: 3px; }
         </div>
       </div>
 
-      <div class="fan" aria-label="Three share card styles: riso, hi-fi and late-night radio">
+      <div class="fan" aria-label="Three share card styles: riso, hi-fi and radio">
         <figure><img src="img/card-hifi-week.jpg" alt="Hi-fi mixtape card listing a week of songs" width="405" height="720"></figure>
-        <figure><img src="img/card-radio-week.jpg" alt="Late-night radio mixtape card listing a week of songs" width="405" height="720"></figure>
+        <figure><img src="img/card-radio-week.jpg" alt="Radio mixtape card listing a week of songs" width="405" height="720"></figure>
         <figure><img src="img/card-riso-week.jpg" alt="Riso mixtape card listing seven songs from Monday to Sunday" width="405" height="720"></figure>
       </div>
     </div>
@@ -194,25 +277,61 @@ footer a { text-underline-offset: 3px; }
     <ol class="steps">
       <li class="step">
         <span class="num">01</span>
-        <svg viewBox="0 0 200 120" aria-hidden="true"><path d="M24 108 A76 76 0 0 1 176 108" fill="none" stroke="#ff48b0" stroke-width="18" transform="translate(5 5)"/><path d="M24 108 A76 76 0 0 1 176 108" fill="none" stroke="#0078bf" stroke-width="18"/><line x1="100" y1="108" x2="146" y2="58" stroke="#0078bf" stroke-width="8" stroke-linecap="round"/><circle cx="100" cy="108" r="12" fill="#0078bf"/></svg>
+        <svg viewBox="0 0 200 120" aria-hidden="true"><path d="M24 108 A76 76 0 0 1 176 108" fill="none" stroke="#ff48b0" stroke-width="18" transform="translate(5 5)"/><path d="M24 108 A76 76 0 0 1 176 108" fill="none" stroke="#0078bf" stroke-width="18"/><line class="needle" x1="100" y1="108" x2="146" y2="58" stroke="#0078bf" stroke-width="8" stroke-linecap="round"/><circle cx="100" cy="108" r="12" fill="#0078bf"/></svg>
         <h3>Spin the dial</h3>
         <p>From binfire to best day ever. On a bad one, choose: wallow in it or lift it up.</p>
       </li>
       <li class="step">
         <span class="num">02</span>
-        <svg viewBox="0 0 200 120" aria-hidden="true"><rect x="40" y="14" width="96" height="96" rx="8" fill="#ff48b0" transform="translate(6 6)"/><rect x="40" y="14" width="96" height="96" rx="8" fill="#0078bf"/><circle cx="88" cy="62" r="30" fill="#fbfaf6"/><circle cx="88" cy="62" r="8" fill="#0078bf"/><path d="M150 30 v52 a12 12 0 1 1 -6 -10 V38 l30 -8 v40 a12 12 0 1 1 -6 -10 V24 z" fill="#0078bf"/></svg>
+        <svg viewBox="0 0 200 120" aria-hidden="true"><rect x="40" y="14" width="96" height="96" rx="8" fill="#ff48b0" transform="translate(6 6)"/><rect x="40" y="14" width="96" height="96" rx="8" fill="#0078bf"/><g class="disc"><circle cx="88" cy="62" r="30" fill="#fbfaf6"/><path d="M88 36 a26 26 0 0 1 22 12" fill="none" stroke="#ff48b0" stroke-width="4" stroke-linecap="round"/><circle cx="88" cy="62" r="8" fill="#0078bf"/></g><path d="M150 30 v52 a12 12 0 1 1 -6 -10 V38 l30 -8 v40 a12 12 0 1 1 -6 -10 V24 z" fill="#0078bf"/></svg>
         <h3>Get your song</h3>
         <p>A track that fits the day, ready to play in the music app you already use.</p>
       </li>
       <li class="step">
         <span class="num">03</span>
-        <svg viewBox="0 0 200 120" aria-hidden="true"><rect x="38" y="24" width="124" height="80" rx="10" fill="#ff48b0" transform="translate(6 6)"/><rect x="38" y="24" width="124" height="80" rx="10" fill="#0078bf"/><rect x="52" y="34" width="96" height="34" rx="5" fill="#ff48b0"/><circle cx="78" cy="51" r="10" fill="#fbfaf6"/><circle cx="122" cy="51" r="10" fill="#fbfaf6"/><path d="M68 104 L74 84 L126 84 L132 104 Z" fill="#fbfaf6"/></svg>
+        <svg viewBox="0 0 200 120" aria-hidden="true"><rect x="38" y="24" width="124" height="80" rx="10" fill="#ff48b0" transform="translate(6 6)"/><rect x="38" y="24" width="124" height="80" rx="10" fill="#0078bf"/><rect x="52" y="34" width="96" height="34" rx="5" fill="#ff48b0"/><g class="reel"><circle cx="78" cy="51" r="10" fill="#fbfaf6"/><path d="M78 44 v14 M71 51 h14" stroke="#0078bf" stroke-width="3"/></g><g class="reel"><circle cx="122" cy="51" r="10" fill="#fbfaf6"/><path d="M122 44 v14 M115 51 h14" stroke="#0078bf" stroke-width="3"/></g><path d="M68 104 L74 84 L126 84 L132 104 Z" fill="#fbfaf6"/></svg>
         <h3>Share your mixtape</h3>
         <p>Every Sunday, seven days become one card. Post it to your story, or keep it.</p>
       </li>
     </ol>
   </section>
+</div>
 
+<div class="wrap">
+  <section aria-labelledby="try" class="try">
+    <div class="intro steps-head">
+      <h2 class="heading" id="try">Go on, try it</h2>
+      <p>Drag the dial to how today's going. A person picked every song for every spot on it.</p>
+    </div>
+    <div class="dialbox">
+      <svg class="dial" viewBox="-60 0 520 345" role="slider" tabindex="0" aria-label="How's today going?" aria-valuemin="0" aria-valuemax="4" aria-valuenow="2" aria-valuetext="alright">
+        <g id="ticks"></g>
+        <circle cx="207" cy="207" r="118" fill="var(--blue)"/>
+        <circle class="disc-face" cx="200" cy="200" r="118" fill="var(--pink)"/>
+        <circle cx="200" cy="200" r="102" fill="none" stroke="#9b2a6e" stroke-width="2" opacity=".55"/>
+        <g class="needle-g"><rect x="192" y="110" width="16" height="92" rx="8" fill="#14172a"/></g>
+        <circle cx="200" cy="200" r="26" fill="#14172a"/><circle cx="200" cy="200" r="8" fill="var(--blue)"/>
+        <g id="words"></g>
+      </svg>
+      <span class="mood" aria-hidden="true">alright</span>
+      <div class="modes off" role="group" aria-label="On a hard day">
+        <button type="button" data-mode="wallow" aria-pressed="true">Wallow</button>
+        <button type="button" data-mode="lift" aria-pressed="false">Lift me up</button>
+      </div>
+    </div>
+    <div class="songcard" aria-live="polite">
+      <div class="tix">
+        <div class="sleeve" aria-hidden="true"><span></span></div>
+        <div><span class="label">Today's track</span><h3>Pink + White</h3><p>Frank Ocean</p></div>
+      </div>
+      <button type="button" class="again">Press play again</button>
+    </div>
+  </section>
+</div>
+
+<div class="river" aria-hidden="true"><div class="row"></div><div class="row"></div></div>
+
+<div class="wrap">
   <section aria-labelledby="yours" class="promises">
     <div>
       <h2 class="heading" id="yours">Your days stay yours</h2>
@@ -248,5 +367,158 @@ footer a { text-underline-offset: 3px; }
     <nav aria-label="Legal"><a href="/privacy">Privacy notice</a><a href="/terms">Terms of use</a><a href="mailto:privacy@myost.co.uk">Contact</a></nav>
   </footer>
 </div>
+<script>
+// The "try it" dial: works without the animation library (CSS springs the needle).
+(() => {
+  const crates = {
+    binfire_wallow: [["Motion Sickness", "Phoebe Bridgers"], ["drivers license", "Olivia Rodrigo"], ["Skinny Love", "Bon Iver"], ["Someone Like You", "Adele"]],
+    binfire_lift: [["Dancing On My Own", "Robyn"], ["Mr. Blue Sky", "Electric Light Orchestra"], ["Good as Hell", "Lizzo"], ["Shake It Off", "Taylor Swift"]],
+    rough_wallow: [["Liability", "Lorde"], ["The Night We Met", "Lord Huron"], ["Glimpse of Us", "Joji"], ["Fade Into You", "Mazzy Star"]],
+    rough_lift: [["Good Days", "SZA"], ["Here Comes the Sun", "The Beatles"], ["Sunflower", "Post Malone"], ["Levitating", "Dua Lipa"]],
+    alright: [["Pink + White", "Frank Ocean"], ["Let It Happen", "Tame Impala"], ["Redbone", "Childish Gambino"], ["Dreams", "Fleetwood Mac"]],
+    good: [["Electric Feel", "MGMT"], ["Feel Good Inc.", "Gorillaz"], ["Juice", "Lizzo"], ["Get Lucky", "Daft Punk"]],
+    best_day_ever: [["Espresso", "Sabrina Carpenter"], ["September", "Earth, Wind & Fire"], ["Mr. Brightside", "The Killers"], ["Dancing Queen", "ABBA"]],
+  };
+  const moods = ["binfire", "rough", "alright", "good", "best day ever"];
+  const keys = ["binfire", "rough", "alright", "good", "best_day_ever"];
+  const angles = [-120, -60, 0, 60, 120];
+  // Riso inks: sleeve colour, record colour, text colour.
+  const inks = [["#0078bf", "#ff48b0", "#fff"], ["#ff48b0", "#0078bf", "#fff"], ["#ffe800", "#ff48b0", "#0078bf"], ["#00a95c", "#ffe800", "#fff"], ["#ff6c2f", "#0078bf", "#fff"], ["#765ba7", "#ffe800", "#fff"]];
+  const sleeve = (el, title, i) => {
+    const [c, k, ink] = inks[i % inks.length];
+    el.style.setProperty("--c", c); el.style.setProperty("--k", k); el.style.setProperty("--ink", ink);
+    el.querySelector("span").textContent = title;
+  };
+
+  const svg = document.querySelector(".dial"), needle = svg.querySelector(".needle-g");
+  const ns = "http://www.w3.org/2000/svg";
+  for (let a = -135; a <= 135; a += 9) {
+    const r = (a - 90) * Math.PI / 180, big = angles.includes(a) || a % 45 === 0;
+    const l = document.createElementNS(ns, "line");
+    const r1 = 140, r2 = big ? 156 : 150;
+    l.setAttribute("x1", 200 + r1 * Math.cos(r)); l.setAttribute("y1", 200 + r1 * Math.sin(r));
+    l.setAttribute("x2", 200 + r2 * Math.cos(r)); l.setAttribute("y2", 200 + r2 * Math.sin(r));
+    l.setAttribute("stroke", "var(--blue)"); l.setAttribute("stroke-width", big ? 5 : 3); l.setAttribute("stroke-linecap", "round");
+    svg.querySelector("#ticks").append(l);
+  }
+  const words = moods.map((m, i) => {
+    const r = (angles[i] - 90) * Math.PI / 180, t = document.createElementNS(ns, "text");
+    // Side labels hang off the outside of the ticks so they never sit on them.
+    const side = Math.sign(angles[i]), low = Math.abs(angles[i]) > 90;
+    t.setAttribute("x", 200 + 176 * Math.cos(r) + side * 6); t.setAttribute("y", 200 + 176 * Math.sin(r) + (low ? 24 : 7));
+    t.setAttribute("text-anchor", side > 0 ? "start" : side < 0 ? "end" : "middle");
+    if (low) t.setAttribute("x", 200 + 150 * Math.cos(r) + side * 4);
+    t.textContent = m;
+    svg.querySelector("#words").append(t);
+    return t;
+  });
+
+  const modeBox = document.querySelector(".modes"), tix = document.querySelector(".tix");
+  let pos = 2, mode = "wallow", turn = 0;
+  const crate = () => pos < 2 ? `${keys[pos]}_${mode}` : keys[pos];
+  const setNeedle = (deg) => { needle.style.transform = `rotate(${deg}deg)`; };
+
+  function deal() {
+    const list = crates[crate()], [title, artist] = list[turn++ % list.length];
+    const fill = () => {
+      tix.querySelector("h3").textContent = title;
+      tix.querySelector("p").textContent = artist;
+      sleeve(tix.querySelector(".sleeve"), title, pos + turn);
+    };
+    const a = window.motionAnimate;
+    if (!a || matchMedia("(prefers-reduced-motion: reduce)").matches) return fill();
+    a(tix, { rotateX: [0, 90], opacity: [1, 0] }, { duration: 0.16, ease: "easeIn" }).then(() => {
+      fill();
+      a(tix, { rotateX: [-90, 0], opacity: [0, 1], scale: [0.9, 1] }, { type: "spring", stiffness: 300, damping: 18 });
+    });
+  }
+  function choose(i, force) {
+    if (i === pos && !force) return;
+    pos = i; turn = 0;
+    words.forEach((w, j) => w.classList.toggle("on", j === i));
+    document.querySelector(".mood").textContent = moods[i];
+    svg.setAttribute("aria-valuenow", i); svg.setAttribute("aria-valuetext", moods[i]);
+    modeBox.classList.toggle("off", i >= 2);
+    deal();
+  }
+
+  const angleAt = (e) => {
+    const b = svg.getBoundingClientRect();
+    const x = e.clientX - (b.left + b.width / 2), y = e.clientY - (b.top + b.height / 2);
+    let a = Math.atan2(x, -y) * 180 / Math.PI;
+    if (a > 150) a = 135; if (a < -150) a = -135;
+    return Math.max(-135, Math.min(135, a));
+  };
+  const nearest = (a) => angles.reduce((best, v, i) => Math.abs(v - a) < Math.abs(angles[best] - a) ? i : best, 0);
+  svg.addEventListener("pointerdown", (e) => {
+    svg.setPointerCapture(e.pointerId); svg.classList.add("dragging");
+    const a = angleAt(e); setNeedle(a); choose(nearest(a));
+  });
+  svg.addEventListener("pointermove", (e) => {
+    if (!svg.classList.contains("dragging")) return;
+    const a = angleAt(e); setNeedle(a); choose(nearest(a));
+  });
+  const release = () => { if (!svg.classList.contains("dragging")) return; svg.classList.remove("dragging"); setNeedle(angles[pos]); };
+  svg.addEventListener("pointerup", release); svg.addEventListener("pointercancel", release);
+  svg.addEventListener("keydown", (e) => {
+    const step = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const i = Math.max(0, Math.min(4, pos + step)); setNeedle(angles[i]); choose(i);
+  });
+  modeBox.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    mode = b.dataset.mode;
+    modeBox.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    turn = 0; deal();
+  });
+  document.querySelector(".again").addEventListener("click", deal);
+  words[2].classList.add("on");
+  sleeve(tix.querySelector(".sleeve"), "Pink + White", 2);
+
+  // The river: every song as a riso sleeve, two rows, doubled so the loop is seamless.
+  const all = Object.values(crates).flat().map(([t]) => t);
+  document.querySelectorAll(".river .row").forEach((row, r) => {
+    const titles = r ? all.slice().reverse() : all;
+    [...titles, ...titles].forEach((t, i) => {
+      const el = document.createElement("div");
+      el.className = "sleeve"; el.innerHTML = "<span></span>";
+      el.style.setProperty("--r", `${(i * 37 % 7) - 3}deg`);
+      sleeve(el, t, i + r * 3);
+      row.append(el);
+    });
+  });
+})();
+</script>
+<script type="module">
+// Extras only. If this library never loads, nothing on the page is hidden.
+import { animate, inView, scroll } from "https://cdn.jsdelivr.net/npm/motion@11.11.13/+esm";
+window.motionAnimate = animate;
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const soft = { type: "spring", stiffness: 120, damping: 18 };
+
+  // The hero cards lean towards the pointer.
+  const fan = document.querySelector(".fan");
+  if (matchMedia("(hover: hover)").matches) {
+    fan.addEventListener("pointermove", (e) => {
+      const r = fan.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      document.querySelectorAll(".fan img").forEach((img, i) => {
+        const depth = [14, 14, 22][i];
+        animate(img, { x: x * depth, y: y * depth, rotateY: x * 10, rotateX: -y * 10 }, soft);
+      });
+    });
+    fan.addEventListener("pointerleave", () => animate(".fan img", { x: 0, y: 0, rotateX: 0, rotateY: 0 }, soft));
+  }
+
+  // Scroll-linked: the step dial's needle sweeps, the day card tilts, the strips drift.
+  const linked = (sel, kf, target) => scroll(animate(sel, kf, { ease: "linear" }), { target: document.querySelector(target), offset: ["start end", "end start"] });
+  linked(".needle", { rotate: [-110, 20] }, ".steps");
+  linked(".promises .day img", { rotate: [-8, 5], y: [60, -60] }, ".promises .day");
+  linked(".crates", { x: [40, -40] }, ".crates");
+  linked(".river", { x: [100, -100] }, ".river");
+  inView(".dial", () => { animate(".dial", { rotate: [-30, 0], scale: [0.85, 1] }, { type: "spring", stiffness: 260, damping: 20 }); });
+}
+</script>
 </body>
 </html>
