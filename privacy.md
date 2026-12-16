@@ -3,7 +3,7 @@ title: My OST privacy notice
 ---
 # Privacy notice
 
-Last updated: 15 December 2026. Version 11.
+Last updated: 16 December 2026. Version 12.
 
 My OST is run by Victor Cintron, trading as My OST, a sole trader in the UK ("we"). We are the data controller, registered with the Information Commissioner's Office as ZC328884. Contact: privacy@myost.co.uk.
 
@@ -85,6 +85,17 @@ within one month.
 
 If you're unhappy with how we handle your data, you can complain to the Information Commissioner's Office:
 [ico.org.uk/make-a-complaint](https://ico.org.uk/make-a-complaint) or 0303 123 1113.
+
+## If you live in the US
+- We store your data in London, UK, so using My OST means your data is sent to and kept in the UK, where this notice
+  and UK data protection law apply.
+- We don't sell your personal data, share it for targeted advertising, or use it to profile you. We never track you
+  across other apps or websites.
+- You can see, download, correct or delete your data at any time, in Settings or by emailing privacy@myost.co.uk.
+  We'll reply within 45 days. If we turn down a request, you can appeal by emailing us with "Appeal" in the subject.
+- How you rate each day and your notes are health data under some state laws. Our
+  [consumer health data privacy policy](/health-data) explains how we handle them and your rights.
+- My OST is only for people 18 and over.
 
 ## Changes
 If we change this notice in a way that affects your consent, the app will ask you again.
