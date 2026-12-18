@@ -3,7 +3,7 @@ title: My OST privacy notice
 ---
 # Privacy notice
 
-Last updated: 16 December 2026. Version 12.
+Last updated: 18 December 2026. Version 13.
 
 My OST is run by Victor Cintron, trading as My OST, a sole trader in the UK ("we"). We are the data controller, registered with the Information Commissioner's Office as ZC328884. Contact: privacy@myost.co.uk.
 
@@ -28,7 +28,7 @@ My OST is run by Victor Cintron, trading as My OST, a sole trader in the UK ("we
   - **Listen and find it**: the app listens through your microphone for up to 15 seconds and Apple's Shazam
     service identifies the song from an audio fingerprint (a summary of the sound, not a recording). Nothing is
     recorded or kept.
-- **Friends**: who you're friends with, songs you send and get, reactions (🔥 💛 🎧 🫂) you give and get on daily
+- **Friends**: who you're friends with, songs you send and get, reactions (from a set of emoji chosen by My OST) you give and get on daily
   songs, invites, blocks, and reports you make.
 - **Your phone's notification address, only if you turn notifications on**: a code from Apple that lets us send
   "Sam sent you a song" or "Sam is now your friend" to your phone, and which of those you want. Notifications never
