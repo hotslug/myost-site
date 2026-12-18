@@ -3,7 +3,7 @@ title: My OST consumer health data privacy policy
 ---
 # Consumer health data privacy policy
 
-Last updated: 16 December 2026.
+Last updated: 18 December 2026.
 
 This policy is for people in the US. It's required by Washington's My Health My Data Act and similar laws in other
 states, such as Nevada's. It sits alongside our [privacy notice](/privacy), which covers everything else.
@@ -45,7 +45,8 @@ account in Settings. The app can't work without your ratings, so we can't keep t
 You can:
 - confirm whether we have your health data, and see it (Settings → Download my data),
 - get a list of everyone we've shared it with (it's only Supabase, as above),
-- delete it (Settings → Delete my account, or email us), including from Supabase's systems and backups,
+- delete it (Settings → Delete my account, or email us). It's removed from Supabase straight away and from their
+  backups within 7 days. If we ever restore a backup, we delete it again,
 - withdraw your consent.
 
 To use any of these rights, use Settings in the app or email privacy@myost.co.uk. We'll reply within 45 days. If
