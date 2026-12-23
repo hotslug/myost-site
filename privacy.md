@@ -3,7 +3,7 @@ title: My OST privacy notice
 ---
 # Privacy notice
 
-Last updated: 23 December 2026. Version 14.
+Last updated: 23 December 2026. Version 15.
 
 My OST is run by Victor Cintron, trading as My OST, a sole trader in the UK ("we"). We are the data controller, registered with the Information Commissioner's Office as ZC328884. Contact: privacy@myost.co.uk.
 
@@ -54,7 +54,8 @@ we never see your face or passcode.
   or in iPhone Settings.
 
 ## Who can see what
-- **Friends** see your display name and your latest song for the day. They never see your ratings or your notes.
+- **Friends** see your display name and the songs you get each day (up to three). They never see your ratings, your
+  notes or when you spun.
   While we trial streaks, a friend also sees how many days in a row you've sent each other a song.
 - **Nobody else** in the app can find you. Friends join by invite code only, typed in or from an invite link
   (`myost.co.uk/invite#…`). The code sits after the `#`, so it's never sent to our website, and adding a friend
