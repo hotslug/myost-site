@@ -3,7 +3,7 @@ title: My OST privacy notice
 ---
 # Privacy notice
 
-Last updated: 18 December 2026. Version 13.
+Last updated: 23 December 2026. Version 14.
 
 My OST is run by Victor Cintron, trading as My OST, a sole trader in the UK ("we"). We are the data controller, registered with the Information Commissioner's Office as ZC328884. Contact: privacy@myost.co.uk.
 
@@ -12,10 +12,10 @@ My OST is run by Victor Cintron, trading as My OST, a sole trader in the UK ("we
 - **Your display name**, shown only to friends you invite.
 - **Your music app**, so songs open in the right place.
 - **That you confirmed you're 18 or over**, and when. We check your date of birth on your phone and never store it.
-- **How you rate each day** (and whether you chose "wallow" or "lift me up"), the song you got, and **any notes you
-  add**. This can say something about your mental health, so we treat it as health data and ask for your explicit
+- **How you rate your day** (and whether you chose "wallow" or "lift me up"), up to three times a day with the time
+  of each, the songs you got, and **any notes you add**. This can say something about your mental health, so we treat it as health data and ask for your explicit
   consent first.
-- **👍 or 👎 on your day's song, only if you tap one.** It's private like your notes: friends never see it. A 👎
+- **👍 or 👎 on a song you got, only if you tap one.** It's private like your notes: friends never see it. A 👎
   song isn't given to you again. We only ever look at totals for songs at least 5 people have voted on, to spot
   songs that don't belong.
 - **A song you pick for your day, only if you choose to**: instead of the dial's song, you can make today's song one
@@ -54,7 +54,8 @@ we never see your face or passcode.
   or in iPhone Settings.
 
 ## Who can see what
-- **Friends** see your display name and your song for the day. They never see your ratings or your notes.
+- **Friends** see your display name and your latest song for the day. They never see your ratings or your notes.
+  While we trial streaks, a friend also sees how many days in a row you've sent each other a song.
 - **Nobody else** in the app can find you. Friends join by invite code only, typed in or from an invite link
   (`myost.co.uk/invite#…`). The code sits after the `#`, so it's never sent to our website, and adding a friend
   always takes a tap.
