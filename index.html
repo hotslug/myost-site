@@ -124,6 +124,8 @@ section { padding: 72px 0; }
 .final .heading { font-size: clamp(40px, 8vw, 88px); }
 .final .heading::after { margin: 18px auto 0; width: 96px; }
 .final p { margin: 0 auto 36px; max-width: 34ch; }
+/* One line on every phone: the text is 23em wide, so it shrinks to fit narrow screens and stays 18px elsewhere. */
+.final .who { max-width: none; white-space: nowrap; font-size: min(18px, calc((100vw - 2 * var(--gutter)) / 23.5)); }
 .final .get { justify-content: center; }
 
 footer { padding: 32px 0 48px; border-top: 2px solid var(--blue); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 15px; }
@@ -350,7 +352,7 @@ footer a { text-underline-offset: 3px; }
 
   <div class="final">
     <h2 class="heading">Press play on today</h2>
-    <p>On iPhone. For ages 18 and over in the UK and US.</p>
+    <p class="who">On iPhone. For ages 18 and over in the UK and US.</p>
     <div class="get">
       <a class="store" href="/get">
         <span><small>Coming soon to the</small>App Store</span>
