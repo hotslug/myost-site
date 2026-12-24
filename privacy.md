@@ -3,7 +3,7 @@ title: My OST privacy notice
 ---
 # Privacy notice
 
-Last updated: 23 December 2026. Version 15.
+Last updated: 24 December 2026. Version 16.
 
 My OST is run by Victor Cintron, trading as My OST, a sole trader in the UK ("we"). We are the data controller, registered with the Information Commissioner's Office as ZC328884. Contact: privacy@myost.co.uk.
 
@@ -70,6 +70,14 @@ we never see your face or passcode.
 - **Apple** serves song covers and 30-second previews straight to your phone, runs the App Store, and identifies
   songs you catch with Shazam (it gets only the audio fingerprint), and answers song searches. If you turn
   notifications on, Apple's push service delivers them (it gets your phone's address and the notification text).
+  If Apple Music is your music app and you let My OST use it, Apple plays full songs in the app through your Apple
+  Music subscription, and when you ask, saves a week or month as a playlist in your Apple Music library. That goes
+  between your phone and Apple under Apple's own terms; nothing about it reaches us.
+- **Spotify**: if Spotify is your music app and you have Premium, My OST can play full songs by controlling the
+  Spotify app on your phone. Spotify gives My OST a key that lasts an hour, kept only on your phone, and your phone
+  asks Spotify to play the songs you chose or, when you ask, to save a week or month as a private playlist in your
+  Spotify account. That goes between your phone and Spotify under Spotify's own terms;
+  nothing about it reaches us.
 
 ## How long we keep it
 - Your account, days and notes: until you delete them or your account.
