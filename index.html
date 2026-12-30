@@ -4,315 +4,270 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My OST: the soundtrack to your life</title>
-<meta name="description" content="Spin a dial to rate your day, get a song that fits, and share your week as a mixtape. For iPhone.">
-<meta name="theme-color" content="#fbfaf6">
+<meta name="description" content="A day in music, not a diary. Add a song whenever one fits your mood, see your friends' songs, and get your week as a mixtape. For iPhone.">
+<meta name="theme-color" content="#1a1918">
 <meta property="og:title" content="My OST">
-<meta property="og:description" content="Spin a dial, get a song for your day, share your week as a mixtape.">
-<meta property="og:image" content="https://myost.co.uk/img/card-riso-week.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='17' y='30' width='72' height='48' rx='6' fill='%23ff48b0'/%3E%3Crect x='13' y='26' width='72' height='48' rx='6' fill='%230078bf'/%3E%3Crect x='20' y='32' width='58' height='22' rx='3' fill='%23ff48b0'/%3E%3C/svg%3E">
+<meta property="og:description" content="A day in music, not a diary.">
+<meta property="og:image" content="https://myost.co.uk/img/card-hifi-week.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800;900&family=DM+Mono:wght@400;500&display=swap">
 <style>
 :root {
-  --paper: #fbfaf6; --blue: #0078bf; --pink: #ff48b0; --white: #fff;
-  --font: "Bricolage Grotesque", system-ui, sans-serif;
-  --gutter: max(16px, env(safe-area-inset-left, 0px));
+  color-scheme: dark;
+  --paper: #1a1918; --card: #262421; --well: #12110f; --ink: #eae6df; --dim: #b8b2a7; --orange: #ff5a1f; --line: #3a3733;
+  --sans: "Inter Tight", system-ui, sans-serif; --mono: "DM Mono", ui-monospace, monospace;
 }
-* { box-sizing: border-box; }
-html { color-scheme: light; overflow-x: clip; }
-body {
-  margin: 0; background: var(--paper); color: var(--blue);
-  font: 400 18px/1.5 var(--font); -webkit-font-smoothing: antialiased; overflow-x: hidden;
-}
-body::before {
-  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 10;
-  background: url(grain.png); opacity: .18; mix-blend-mode: multiply;
-}
+* { box-sizing: border-box; min-width: 0; }
+html { overflow-x: clip; scroll-padding-top: 72px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
-.wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--gutter); }
-:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; border-radius: 4px; }
-
-/* Riso pieces from the app */
-.print { box-shadow: 6px 6px 0 var(--pink); }
-.heading { font-weight: 800; font-size: clamp(30px, 5vw, 48px); line-height: 1; letter-spacing: -.02em; margin: 0 0 12px; }
-.heading::after { content: ""; display: block; width: 64px; height: 8px; margin-top: 14px; background: var(--pink); transform: skewX(-12deg); }
-.label { font-weight: 800; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; }
+img { max-width: 100%; display: block; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 max(20px, env(safe-area-inset-left, 0px)); }
+:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; border-radius: 4px; }
+h1, h2, h3 { font-weight: 900; letter-spacing: -.035em; line-height: 1.02; margin: 0; }
+h2 { font-size: clamp(34px, 5vw, 52px); }
+.mono { font-family: var(--mono); }
 
 /* Top bar */
-header.bar { display: flex; justify-content: space-between; align-items: center; padding-top: 24px; }
-.mark { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; text-decoration: none; letter-spacing: -.02em; }
-.mark svg { width: 44px; height: 44px; }
-.sticker {
-  display: inline-block; padding: 6px 14px; background: var(--blue); color: var(--white);
-  font-weight: 800; font-size: 14px; border-radius: 999px; transform: rotate(-4deg); box-shadow: 3px 3px 0 var(--pink);
-}
+header { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; }
+.mark { font-weight: 900; font-size: 26px; line-height: .9; letter-spacing: -.04em; text-decoration: none; }
+.mark span { display: block; font-weight: 600; font-size: .7em; }
+.date { font-family: var(--mono); font-weight: 500; font-size: 15px; background: var(--orange); color: var(--paper); padding: 8px 14px; border-radius: 4px; }
 
 /* Hero */
-.hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; padding: 40px 0 120px; }
-.hero h1 {
-  font-weight: 800; margin: 0; letter-spacing: -.045em; line-height: .86;
-  font-size: clamp(76px, 15vw, 176px);
-}
-.hero h1 .tag {
-  display: inline-block; margin-top: 18px; padding: 8px 18px 12px; background: var(--blue); color: var(--white);
-  font-size: clamp(22px, 3.4vw, 36px); letter-spacing: -.01em; line-height: 1; transform: rotate(-2deg); box-shadow: 5px 5px 0 var(--pink);
-}
-.lede { font-size: clamp(19px, 2.2vw, 23px); max-width: 32ch; margin: 32px 0 36px; }
-.get { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 56px; align-items: center; padding: 32px 0 96px; }
+.hero h1 { font-size: clamp(64px, 11vw, 148px); letter-spacing: -.055em; line-height: .86; }
+.hero h1 > span:last-child { display: block; font-weight: 600; font-size: .62em; letter-spacing: -.04em; }
+.lede { font-size: clamp(20px, 2.3vw, 26px); line-height: 1.3; margin: 36px 0 12px; max-width: 26ch; font-weight: 600; }
+.sub { color: var(--dim); max-width: 44ch; margin: 0 0 36px; }
+.get { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
 .store {
-  display: inline-flex; align-items: center; gap: 12px; padding: 16px 30px; border-radius: 999px;
-  background: var(--blue); color: var(--white); text-decoration: none; font-weight: 800; font-size: 19px;
-  box-shadow: 5px 5px 0 var(--pink); transition: transform .15s, box-shadow .15s;
+  display: inline-flex; align-items: center; min-height: 56px; padding: 12px 30px; border-radius: 6px;
+  background: var(--orange); color: var(--paper); text-decoration: none; font-weight: 800; font-size: 19px; line-height: 1.1;
 }
-.store:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--pink); }
-.store:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--pink); }
-.store svg { width: 22px; height: 22px; flex: none; }
-.store small { display: block; font-weight: 400; font-size: 13px; opacity: .9; line-height: 1.1; }
-.store span { line-height: 1.15; }
+.store small { display: block; font-weight: 600; font-size: 13px; }
+.store:hover { background: #ff7442; }
+.qr { display: grid; grid-template-columns: 96px auto; gap: 14px; align-items: center; padding: 10px 16px 10px 10px; background: var(--card); border-radius: 6px; }
+.qr img { width: 96px; height: 96px; background: #fff; border-radius: 3px; padding: 4px; image-rendering: pixelated; }
+.qr p { margin: 0; font-size: 15px; line-height: 1.3; max-width: 14ch; color: var(--dim); }
+.qr strong { display: block; color: var(--ink); }
 
-/* Ticket with the QR code */
-.ticket {
-  position: relative; display: grid; grid-template-columns: 112px auto; gap: 16px; align-items: center;
-  padding: 14px 20px 14px 14px; background: var(--white); border: 2px solid var(--blue); border-radius: 14px; box-shadow: 5px 5px 0 var(--pink);
+/* Phone and card */
+.stage { position: relative; display: grid; justify-items: center; padding: 16px 0 32px; }
+.phone {
+  width: min(78%, 330px); aspect-ratio: 507 / 1100; border-radius: 15% / 7%; padding: 3.2%;
+  background: linear-gradient(145deg, #3d3a35, #12110f); box-shadow: 0 40px 80px -30px #000, inset 0 0 0 1px #4a463f;
 }
-.ticket img { width: 112px; height: 112px; display: block; image-rendering: pixelated; }
-.ticket p { text-align: left; margin: 0; font-size: 15px; line-height: 1.3; max-width: 13ch; }
-.ticket p strong { display: block; font-size: 17px; }
+.phone img { width: 100%; height: 100%; object-fit: cover; border-radius: 12.5% / 5.8%; }
+.stage .card {
+  position: absolute; right: -2%; bottom: 0; width: 42%; border-radius: 8px; transform: rotate(6deg);
+  box-shadow: 0 30px 60px -20px #000;
+}
 
-/* Fan of cards */
-.fan { display: grid; justify-items: center; padding: 48px 0; }
-.fan figure { grid-area: 1 / 1; margin: 0; width: 54%; transition: transform .4s cubic-bezier(.2, .8, .2, 1); }
-.fan img { width: 100%; height: auto; display: block; border-radius: 10px; box-shadow: 8px 8px 0 var(--pink); border: 2px solid var(--blue); }
-.fan figure:nth-child(1) { transform: translate(-62%, 5%) rotate(-9deg); }
-.fan figure:nth-child(2) { transform: translate(62%, 7%) rotate(8deg); }
-.fan figure:nth-child(3) { transform: rotate(-1deg); z-index: 2; }
-.fan:hover figure:nth-child(1) { transform: translate(-70%, 3%) rotate(-13deg); }
-.fan:hover figure:nth-child(2) { transform: translate(70%, 5%) rotate(12deg); }
-
-/* Steps */
-section { padding: 72px 0; }
-.steps-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 40px; }
-.steps-head p { margin: 0; max-width: 38ch; }
-.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-.step { background: var(--white); border: 2px solid var(--blue); border-radius: 18px; padding: 28px; display: grid; gap: 14px; align-content: start; }
-.step .num { font-weight: 800; font-size: 56px; line-height: 1; letter-spacing: -.04em; }
-.step h3 { margin: 0; font-weight: 800; font-size: 26px; letter-spacing: -.02em; line-height: 1.1; }
-.step p { margin: 0; }
-.step svg { width: 100%; height: 120px; }
-
-/* Crates strip */
-.crates { overflow: hidden; background: var(--blue); color: var(--white); transform: rotate(-1.5deg); margin: 0 -16px; box-shadow: 0 8px 0 var(--pink); }
-.crates ul { display: flex; gap: 40px; margin: 0; padding: 18px 0; list-style: none; white-space: nowrap; width: max-content; animation: roll 40s linear infinite; }
-.crates li { font-weight: 800; font-size: clamp(22px, 3vw, 32px); letter-spacing: -.01em; display: flex; align-items: center; gap: 40px; }
-.crates li::after { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--pink); }
+/* Rolling strip: the dial's moods, like a tape running past the heads */
+.roll { overflow: hidden; border-block: 1px solid var(--line); background: var(--well); }
+.roll ul { display: flex; margin: 0; padding: 20px 0; list-style: none; width: max-content; animation: roll 48s linear infinite; }
+.roll li { display: flex; align-items: center; gap: 36px; padding-right: 36px; white-space: nowrap; font-family: var(--mono); font-size: clamp(18px, 2.4vw, 26px); color: var(--dim); }
+.roll li::after { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 12px var(--orange); }
+.roll li:nth-child(5n+3) { color: var(--ink); }
 @keyframes roll { to { transform: translateX(-50%); } }
 
-/* Promises */
-.promises { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
-.promises ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
-.promises li { display: grid; grid-template-columns: 56px 1fr; gap: 12px; padding: 18px 0; border-top: 2px dashed var(--blue); }
-.promises li:last-child { border-bottom: 2px dashed var(--blue); }
-.promises li b { font-weight: 800; font-size: 15px; letter-spacing: .08em; padding-top: 3px; }
-.promises .day { position: relative; }
-.promises .day img { width: min(100%, 280px); height: auto; box-shadow: 8px 8px 0 var(--pink); display: block; margin: 0 auto; border-radius: 10px; border: 2px solid var(--blue); }
-.help { margin-top: 32px; padding: 20px 24px; border: 2px solid var(--blue); border-radius: 16px; background: var(--white); font-size: 16px; }
-.help strong { font-weight: 800; }
+section { padding: 96px 0; }
+.head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 40px; }
+.head p { margin: 0; max-width: 40ch; color: var(--dim); }
 
-/* Final call */
-.final { text-align: center; padding: 104px 0 72px; }
-.final .heading { font-size: clamp(40px, 8vw, 88px); }
-.final .heading::after { margin: 18px auto 0; width: 96px; }
-.final p { margin: 0 auto 36px; max-width: 34ch; }
-/* One line on every phone: the text is 23em wide, so it shrinks to fit narrow screens and stays 18px elsewhere. */
-.final .who { max-width: none; white-space: nowrap; font-size: min(18px, calc((100vw - 2 * var(--gutter)) / 23.5)); }
+/* Steps */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.steps li { background: var(--card); border-radius: 10px; padding: 28px; display: grid; gap: 14px; align-content: start; }
+.steps svg { width: 100%; height: 110px; }
+.steps h3 { font-size: 26px; }
+.steps p { margin: 0; color: var(--dim); }
+
+/* Looks */
+.looks { background: #22201d; }
+.rail { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 2px 24px; scrollbar-width: thin; }
+.look { flex: 0 0 min(62vw, 250px); scroll-snap-align: start; margin: 0; }
+.look .phone { width: 100%; }
+.look figcaption { margin-top: 18px; }
+.look b { display: block; font-size: 20px; font-weight: 800; letter-spacing: -.02em; }
+.look span { color: var(--dim); font-size: 15px; }
+.look:first-child b::after { content: "Default"; margin-left: 10px; font: 500 12px/1 var(--mono); background: var(--orange); color: var(--paper); padding: 4px 7px; border-radius: 3px; vertical-align: 3px; }
+.arrows { display: flex; gap: 10px; }
+.arrows button { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 20px; cursor: pointer; }
+.arrows button:hover { border-color: var(--orange); }
+
+/* Promises */
+.promises { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+.promises ul { list-style: none; margin: 32px 0 0; padding: 0; }
+.promises li { display: grid; grid-template-columns: 28px 1fr; gap: 14px; padding: 18px 0; border-top: 1px solid var(--line); }
+.promises li:last-child { border-bottom: 1px solid var(--line); }
+.promises li::before { content: ""; width: 10px; height: 10px; margin-top: 9px; border-radius: 50%; background: var(--orange); }
+.help { margin: 0; padding: 26px 28px; border-radius: 10px; background: var(--card); color: var(--dim); }
+.help strong { display: block; color: var(--ink); font-size: 22px; letter-spacing: -.02em; margin-bottom: 8px; }
+.help a { color: var(--ink); font-weight: 600; }
+
+.final { text-align: center; padding: 112px 0 88px; }
+.final h2 { font-size: clamp(44px, 8vw, 96px); letter-spacing: -.05em; }
+.final p { color: var(--dim); margin: 18px auto 36px; }
 .final .get { justify-content: center; }
 
-footer { padding: 32px 0 48px; border-top: 2px solid var(--blue); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 15px; }
-footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
+footer { padding: 28px 0 44px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 15px; color: var(--dim); }
+footer nav { display: flex; gap: 22px; flex-wrap: wrap; }
 footer a { text-underline-offset: 3px; }
 
-
-/* Try the dial */
-.try { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 56px; align-items: center; }
-.try .intro { grid-column: 1 / -1; margin-bottom: 0; }
-.dialbox { display: grid; justify-items: center; gap: 10px; }
-.dial { width: min(100%, 520px); touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; overflow: visible; }
+/* Try the dial: the hi-fi knob, clicking to each mood */
+.try { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 56px; align-items: center; }
+.try .head { grid-column: 1 / -1; margin-bottom: 0; }
+.dialbox { display: grid; justify-items: center; gap: 14px; }
+.dial { width: min(100%, 500px); touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; overflow: visible; }
 .dial.dragging { cursor: grabbing; }
 .dial:focus { outline: none; }
-.dial:focus-visible .disc-face { stroke: var(--blue); stroke-width: 6; }
-.dial .needle-g { transform-box: view-box; transform-origin: 200px 200px; transition: transform .55s cubic-bezier(.34, 1.56, .64, 1); }
+.dial:focus-visible .rim { stroke: var(--orange); stroke-width: 3; }
+.dial .needle-g { transform-box: view-box; transform-origin: 200px 200px; transition: transform .5s cubic-bezier(.34, 1.56, .64, 1); }
 .dial.dragging .needle-g { transition: none; }
-.dial text { font: 800 21px var(--font); fill: var(--blue); transition: fill .2s; }
-.dial text.on { fill: var(--pink); }
-.mood {
-  display: inline-block; padding: 8px 18px; background: var(--blue); color: var(--white); font-weight: 800;
-  font-size: clamp(22px, 3vw, 30px); transform: rotate(-3deg); box-shadow: 5px 5px 0 var(--pink); text-align: center;
-}
+.dial text { font: 600 21px var(--sans); fill: var(--dim); transition: fill .2s; }
+.dial text.on { fill: var(--ink); font-weight: 800; }
+.dial .lamp { fill: var(--line); transition: fill .2s; }
+.dial .lamp.on { fill: var(--orange); filter: drop-shadow(0 0 6px var(--orange)); }
+.mood { font: 500 clamp(18px, 2.4vw, 22px) var(--mono); background: var(--orange); color: var(--paper); padding: 6px 14px; border-radius: 4px; }
 .modes { display: flex; gap: 12px; }
 .modes.off { visibility: hidden; }
 .modes button, .again {
-  font: 800 17px var(--font); color: var(--blue); background: var(--white); border: 2px solid var(--blue);
-  border-radius: 12px; padding: 10px 18px; cursor: pointer; box-shadow: 4px 4px 0 var(--pink); transition: transform .12s, box-shadow .12s;
+  font: 800 17px var(--sans); color: var(--ink); background: var(--card); border: 0; border-radius: 6px;
+  min-height: 48px; padding: 10px 20px; cursor: pointer;
 }
-.modes button[aria-pressed="true"] { background: var(--blue); color: var(--white); }
-.modes button:active, .again:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--pink); }
-.songcard { display: grid; gap: 26px; justify-items: start; perspective: 1000px; }
-.tix {
-  display: grid; grid-template-columns: 132px 1fr; gap: 20px; align-items: center; width: 100%; max-width: 480px;
-  padding: 18px; background: var(--white); border: 2px solid var(--blue); border-radius: 18px; box-shadow: 7px 7px 0 var(--pink);
-  transform: rotate(-1.5deg);
-}
-.tix .label { font-size: 12px; }
-.tix h3 { margin: 6px 0 4px; font-weight: 800; font-size: clamp(24px, 3vw, 32px); line-height: 1.05; letter-spacing: -.02em; }
-.tix p { margin: 0; }
-.again { border-radius: 999px; padding: 14px 28px; background: var(--blue); color: var(--white); font-size: 19px; }
+.modes button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.songcard { display: grid; gap: 24px; justify-items: start; perspective: 1000px; }
+.tix { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 20px; align-items: center; width: 100%; max-width: 480px; padding: 18px; background: var(--card); border-radius: 10px; }
+.tix .label { font: 500 13px var(--mono); color: var(--dim); }
+.tix h3 { margin: 6px 0 4px; font-size: clamp(24px, 3vw, 32px); }
+.tix p { margin: 0; font-family: var(--mono); color: var(--dim); }
+.again { background: var(--orange); color: var(--paper); min-height: 56px; padding: 14px 28px; font-size: 19px; }
 
-/* Record sleeves: riso colour blocks with a record peeking out, never real artwork */
+/* Record sleeves: colour blocks with a record peeking out, never real artwork */
 .sleeve {
-  position: relative; flex: none; width: 132px; height: 132px; border-radius: 8px; overflow: hidden;
-  display: flex; align-items: flex-end; padding: 10px; color: var(--ink, var(--white)); font: 800 16px/1.02 var(--font); letter-spacing: -.01em;
-  background: var(--c, var(--blue));
+  position: relative; flex: none; width: 132px; height: 132px; border-radius: 6px; overflow: hidden;
+  display: flex; align-items: flex-end; padding: 10px; color: var(--t, var(--ink)); font: 800 16px/1.02 var(--sans); letter-spacing: -.02em;
+  background: var(--c, var(--card));
 }
 .sleeve::before {
   content: ""; position: absolute; width: 104%; aspect-ratio: 1; border-radius: 50%; right: -52%; top: -26%;
-  background: radial-gradient(circle, var(--paper) 0 8%, var(--k, var(--pink)) 8% 28%, rgba(0,0,0,.18) 28% 29.5%, var(--k, var(--pink)) 29.5% 100%);
-  mix-blend-mode: multiply;
+  background: radial-gradient(circle, var(--paper) 0 8%, var(--k, var(--orange)) 8% 28%, rgba(0,0,0,.25) 28% 29.5%, var(--k, var(--orange)) 29.5% 100%);
 }
 .sleeve span { position: relative; text-wrap: balance; }
-.river { display: grid; gap: 18px; padding: 8px 0; overflow: hidden; }
+.river { display: grid; gap: 18px; padding: 8px 0 24px; overflow: hidden; }
 .river .row { display: flex; gap: 18px; width: max-content; }
 .river .sleeve { width: 172px; height: 172px; font-size: 20px; transform: rotate(var(--r, 0deg)); }
 
 /* Motion. Entrances are plain CSS so they can't get stuck; nothing below the hero is ever hidden. */
+.hero h1 .w { display: inline-block; }
+.needle { transform-box: view-box; transform-origin: 100px 68px; }
+.disc, .reel { transform-box: fill-box; transform-origin: center; }
 @media (prefers-reduced-motion: no-preference) {
   .hero h1 .w { animation: pop .8s cubic-bezier(.34, 1.56, .64, 1) backwards; }
   .hero h1 .w + .w { animation-delay: .09s; }
-  .hero h1 .tag { animation: slap .7s cubic-bezier(.34, 1.56, .64, 1) .3s backwards; }
-  .hero .lede { animation: rise .7s cubic-bezier(.2, .8, .2, 1) .45s backwards; }
-  .hero .get { animation: rise .7s cubic-bezier(.2, .8, .2, 1) .55s backwards; }
-  .fan img { animation: deal 1s cubic-bezier(.34, 1.3, .64, 1) backwards; }
-  .fan figure:nth-child(1) img { animation-delay: .25s; }
-  .fan figure:nth-child(2) img { animation-delay: .37s; }
-  .fan figure:nth-child(3) img { animation-delay: .49s; }
+  .hero h1 > span:last-child { animation: rise .7s cubic-bezier(.2, .8, .2, 1) .3s backwards; }
+  .lede { animation: rise .7s cubic-bezier(.2, .8, .2, 1) .45s backwards; }
+  .sub, .hero .get { animation: rise .7s cubic-bezier(.2, .8, .2, 1) .55s backwards; }
+  .stage .phone { animation: deal 1s cubic-bezier(.34, 1.3, .64, 1) .2s backwards; }
+  .stage .card { animation: deal 1s cubic-bezier(.34, 1.3, .64, 1) .45s backwards; }
   .disc { animation: spin 3s linear infinite; }
   .reel { animation: spin 2.4s linear infinite; }
   .river .row { animation: roll 70s linear infinite; }
   .river .row + .row { animation-direction: reverse; }
 }
 @keyframes pop { from { opacity: 0; transform: translateY(80px) rotate(6deg); } }
-@keyframes slap { from { opacity: 0; transform: scale(1.6) rotate(-14deg); } }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
-@keyframes deal { from { opacity: 0; transform: translateY(260px) rotate(-25deg) scale(.8); } }
+@keyframes deal { from { opacity: 0; transform: translateY(240px) rotate(-18deg) scale(.85); } }
 @keyframes spin { to { transform: rotate(360deg); } }
-.hero h1 .w { display: inline-block; }
-.fan figure { perspective: 900px; }
-.fan img { will-change: transform; }
-.needle { transform-box: view-box; transform-origin: 100px 108px; }
-.disc { transform-box: fill-box; transform-origin: center; }
-.reel { transform-box: fill-box; transform-origin: center; }
+.final .who { white-space: nowrap; font-size: min(17px, calc((100vw - 40px) / 23.5)); }
 
-/* Phones: QR is pointless on the phone itself */
 @media (max-width: 860px) {
   .try { grid-template-columns: 1fr; gap: 28px; }
   .songcard { justify-items: center; }
   .river .sleeve { width: 128px; height: 128px; font-size: 16px; }
-  .hero { grid-template-columns: 1fr; padding: 32px 0 64px; gap: 24px; }
-  .fan { padding: 16px 0 40px; } .fan figure { width: 50%; }
-  .steps, .promises { grid-template-columns: 1fr; }
-  .promises { gap: 40px; }
-  section { padding: 64px 0; }
+  .hero, .promises { grid-template-columns: 1fr; }
+  .hero { padding: 16px 0 64px; gap: 24px; }
+  .steps { grid-template-columns: 1fr; }
+  section { padding: 72px 0; }
 }
-@media (hover: none), (max-width: 860px) { .ticket { display: none; } }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before { transition: none !important; animation: none !important; }
-}
+@media (hover: none), (max-width: 860px) { .qr { display: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before { transition: none !important; animation: none !important; } .rail { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="bar">
-    <a class="mark" href="/" aria-label="My OST home">
-      <svg viewBox="0 0 100 100" aria-hidden="true"><rect x="17" y="30" width="72" height="48" rx="6" fill="#ff48b0"/><rect x="13" y="26" width="72" height="48" rx="6" fill="#0078bf"/><rect x="20" y="32" width="58" height="22" rx="3" fill="#ff48b0"/><circle cx="36" cy="43" r="6" fill="#fbfaf6"/><circle cx="62" cy="43" r="6" fill="#fbfaf6"/><circle cx="36" cy="43" r="2.2" fill="#0078bf"/><circle cx="62" cy="43" r="2.2" fill="#0078bf"/><path d="M30 74 L34 62 L64 62 L68 74 Z" fill="#fbfaf6"/></svg>
-      my OST
-    </a>
-    <span class="sticker">Coming soon</span>
+  <header>
+    <a class="mark" href="/" aria-label="My OST home"><span>my</span>OST</a>
+    <span class="date">Coming soon</span>
   </header>
 
   <main>
     <div class="hero">
       <div>
-        <h1><span class="w">my</span> <span class="w">OST</span><br><span class="tag">the soundtrack to your life</span></h1>
-        <p class="lede">Spin a dial to rate your day. Get a song that fits. On Sunday, your week turns into a mixtape you can share.</p>
+        <h1><span class="w">my</span> <span class="w">OST</span><span>the soundtrack to your life</span></h1>
+        <p class="lede">A day in music, not a diary.</p>
+        <p class="sub">Turn the dial to how you feel and get a song that fits, or add one you've found. Up to ten a day. Friends see your songs, and every week becomes a mixtape.</p>
         <div class="get">
-          <a class="store" href="/get">
-            <span><small>Coming soon to the</small>App Store</span>
-          </a>
-          <div class="ticket">
+          <a class="store" href="/get"><span><small>Coming soon to the</small>App Store</span></a>
+          <div class="qr">
             <img src="qr.svg" alt="QR code that opens My OST on the App Store">
             <p><strong>On your laptop?</strong>Scan with your iPhone camera.</p>
           </div>
         </div>
       </div>
-
-      <div class="fan" aria-label="Three share card styles: riso, hi-fi and radio">
-        <figure><img src="img/card-hifi-week.jpg" alt="Hi-fi mixtape card listing a week of songs" width="405" height="720"></figure>
-        <figure><img src="img/card-radio-week.jpg" alt="Radio mixtape card listing a week of songs" width="405" height="720"></figure>
-        <figure><img src="img/card-riso-week.jpg" alt="Riso mixtape card listing seven songs from Monday to Sunday" width="405" height="720"></figure>
+      <div class="stage">
+        <div class="phone"><img src="img/look-hifi.jpg" alt="My OST on an iPhone: a black knob on a printed scale from binfire to best day ever, pointing at alright, with Press play and I've got a song below" width="507" height="1100"></div>
+        <img class="card" src="img/card-hifi-week.jpg" alt="Hi-fi mixtape card listing a week of songs" width="405" height="720">
       </div>
     </div>
   </main>
 </div>
 
-<div class="crates" aria-hidden="true">
-  <ul>
-    <li>binfire</li><li>rough</li><li>alright</li><li>good</li><li>best day ever</li><li>binfire</li><li>rough</li><li>alright</li><li>good</li><li>best day ever</li><li>binfire</li><li>rough</li><li>alright</li><li>good</li><li>best day ever</li><li>binfire</li><li>rough</li><li>alright</li><li>good</li><li>best day ever</li>
-  </ul>
+<div class="roll" aria-hidden="true">
+  <ul><li>binfire</li><li>rough</li><li>alright</li><li>good</li><li>best day ever</li><li>binfire</li><li>rough</li><li>alright</li><li>good</li><li>best day ever</li><li>binfire</li><li>rough</li><li>alright</li><li>good</li><li>best day ever</li><li>binfire</li><li>rough</li><li>alright</li><li>good</li><li>best day ever</li></ul>
 </div>
 
 <div class="wrap">
   <section aria-labelledby="how">
-    <div class="steps-head">
-      <h2 class="heading" id="how">How it works</h2>
-      <p>Ten seconds a day. No feed, no likes, no strangers.</p>
+    <div class="head">
+      <h2 id="how">How it works</h2>
+      <p>No feed, no likes, no strangers. Just the songs of your day.</p>
     </div>
     <ol class="steps">
-      <li class="step">
-        <span class="num">01</span>
-        <svg viewBox="0 0 200 120" aria-hidden="true"><path d="M24 108 A76 76 0 0 1 176 108" fill="none" stroke="#ff48b0" stroke-width="18" transform="translate(5 5)"/><path d="M24 108 A76 76 0 0 1 176 108" fill="none" stroke="#0078bf" stroke-width="18"/><line class="needle" x1="100" y1="108" x2="146" y2="58" stroke="#0078bf" stroke-width="8" stroke-linecap="round"/><circle cx="100" cy="108" r="12" fill="#0078bf"/></svg>
-        <h3>Spin the dial</h3>
-        <p>From binfire to best day ever. On a bad one, choose: wallow in it or lift it up.</p>
+      <li>
+        <svg viewBox="0 0 200 110" aria-hidden="true"><circle cx="100" cy="68" r="38" fill="#12110f"/><circle cx="100" cy="68" r="30" fill="#2e2b27"/><line class="needle" x1="100" y1="68" x2="100" y2="42" stroke="#ff5a1f" stroke-width="4" stroke-linecap="round"/><path d="M38 96 A66 66 0 0 1 162 96" fill="none" stroke="#3a3733" stroke-width="2" stroke-dasharray="2 6"/><circle cx="100" cy="10" r="5" fill="#ff5a1f"/></svg>
+        <h3>Turn the dial</h3>
+        <p>From binfire to best day ever, whenever your mood shifts. On a low one, choose to wallow or lift.</p>
       </li>
-      <li class="step">
-        <span class="num">02</span>
-        <svg viewBox="0 0 200 120" aria-hidden="true"><rect x="40" y="14" width="96" height="96" rx="8" fill="#ff48b0" transform="translate(6 6)"/><rect x="40" y="14" width="96" height="96" rx="8" fill="#0078bf"/><g class="disc"><circle cx="88" cy="62" r="30" fill="#fbfaf6"/><path d="M88 36 a26 26 0 0 1 22 12" fill="none" stroke="#ff48b0" stroke-width="4" stroke-linecap="round"/><circle cx="88" cy="62" r="8" fill="#0078bf"/></g><path d="M150 30 v52 a12 12 0 1 1 -6 -10 V38 l30 -8 v40 a12 12 0 1 1 -6 -10 V24 z" fill="#0078bf"/></svg>
-        <h3>Get your song</h3>
-        <p>A track that fits the day, ready to play in the music app you already use.</p>
+      <li>
+        <svg viewBox="0 0 200 110" aria-hidden="true"><rect x="56" y="18" width="74" height="74" rx="6" fill="#12110f"/><g class="disc"><circle cx="93" cy="55" r="24" fill="#2e2b27"/><path d="M93 35 a20 20 0 0 1 17 9" fill="none" stroke="#ff5a1f" stroke-width="3" stroke-linecap="round"/><circle cx="93" cy="55" r="6" fill="#ff5a1f"/></g><path d="M146 26 v44 a10 10 0 1 1 -5 -8 V32 l24 -6 v34 a10 10 0 1 1 -5 -8 V20 z" fill="#eae6df"/></svg>
+        <h3>Get a song, or bring one</h3>
+        <p>The dial deals a track that fits, or add one you heard. It plays in the music app you already use.</p>
       </li>
-      <li class="step">
-        <span class="num">03</span>
-        <svg viewBox="0 0 200 120" aria-hidden="true"><rect x="38" y="24" width="124" height="80" rx="10" fill="#ff48b0" transform="translate(6 6)"/><rect x="38" y="24" width="124" height="80" rx="10" fill="#0078bf"/><rect x="52" y="34" width="96" height="34" rx="5" fill="#ff48b0"/><g class="reel"><circle cx="78" cy="51" r="10" fill="#fbfaf6"/><path d="M78 44 v14 M71 51 h14" stroke="#0078bf" stroke-width="3"/></g><g class="reel"><circle cx="122" cy="51" r="10" fill="#fbfaf6"/><path d="M122 44 v14 M115 51 h14" stroke="#0078bf" stroke-width="3"/></g><path d="M68 104 L74 84 L126 84 L132 104 Z" fill="#fbfaf6"/></svg>
-        <h3>Share your mixtape</h3>
-        <p>Every Sunday, seven days become one card. Post it to your story, or keep it.</p>
+      <li>
+        <svg viewBox="0 0 200 110" aria-hidden="true"><rect x="44" y="20" width="112" height="72" rx="8" fill="#12110f"/><rect x="56" y="30" width="88" height="28" rx="4" fill="#ff5a1f"/><g class="reel"><circle cx="80" cy="44" r="8" fill="#1a1918"/><path d="M80 38 v12 M74 44 h12" stroke="#ff5a1f" stroke-width="2"/></g><g class="reel"><circle cx="120" cy="44" r="8" fill="#1a1918"/><path d="M120 38 v12 M114 44 h12" stroke="#ff5a1f" stroke-width="2"/></g><path d="M70 92 L76 72 L124 72 L130 92 Z" fill="#2e2b27"/></svg>
+        <h3>Your week, as a mixtape</h3>
+        <p>Every Monday your week becomes a mixtape. See it first, take songs off, then share it with friends.</p>
       </li>
     </ol>
   </section>
-</div>
 
-<div class="wrap">
   <section aria-labelledby="try" class="try">
-    <div class="intro steps-head">
-      <h2 class="heading" id="try">Go on, try it</h2>
-      <p>Drag the dial to how today's going. A person picked every song for every spot on it.</p>
+    <div class="head">
+      <h2 id="try">Go on, try it</h2>
+      <p>Turn the dial to how you feel. A person picked every song for every spot on it.</p>
     </div>
     <div class="dialbox">
-      <svg class="dial" viewBox="-60 0 520 345" role="slider" tabindex="0" aria-label="How's today going?" aria-valuemin="0" aria-valuemax="4" aria-valuenow="2" aria-valuetext="alright">
+      <svg class="dial" viewBox="-60 0 520 345" role="slider" tabindex="0" aria-label="How are you feeling?" aria-valuemin="0" aria-valuemax="4" aria-valuenow="2" aria-valuetext="alright">
         <g id="ticks"></g>
-        <circle cx="207" cy="207" r="118" fill="var(--blue)"/>
-        <circle class="disc-face" cx="200" cy="200" r="118" fill="var(--pink)"/>
-        <circle cx="200" cy="200" r="102" fill="none" stroke="#9b2a6e" stroke-width="2" opacity=".55"/>
-        <g class="needle-g"><rect x="192" y="110" width="16" height="92" rx="8" fill="#14172a"/></g>
-        <circle cx="200" cy="200" r="26" fill="#14172a"/><circle cx="200" cy="200" r="8" fill="var(--blue)"/>
+        <circle cx="200" cy="200" r="124" fill="#0d0c0b"/>
+        <circle class="rim" cx="200" cy="200" r="108" fill="url(#knob)" stroke="#4a463f" stroke-width="1.5"/>
+        <defs><radialGradient id="knob" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#3a3733"/><stop offset="1" stop-color="#151413"/></radialGradient></defs>
+        <circle cx="200" cy="200" r="84" fill="none" stroke="#2a2825" stroke-width="1.5"/>
+        <circle cx="200" cy="200" r="60" fill="none" stroke="#2a2825" stroke-width="1.5"/>
+        <g class="needle-g"><rect x="196" y="104" width="8" height="72" rx="4" fill="#ff5a1f"/></g>
         <g id="words"></g>
       </svg>
       <span class="mood" aria-hidden="true">alright</span>
@@ -324,7 +279,7 @@ footer a { text-underline-offset: 3px; }
     <div class="songcard" aria-live="polite">
       <div class="tix">
         <div class="sleeve" aria-hidden="true"><span></span></div>
-        <div><span class="label">Today's track</span><h3>Pink + White</h3><p>Frank Ocean</p></div>
+        <div><span class="label">Your song</span><h3>Pink + White</h3><p>Frank Ocean</p></div>
       </div>
       <button type="button" class="again">Press play again</button>
     </div>
@@ -333,34 +288,43 @@ footer a { text-underline-offset: 3px; }
 
 <div class="river" aria-hidden="true"><div class="row"></div><div class="row"></div></div>
 
+<div class="looks">
+  <div class="wrap">
+    <section aria-labelledby="looks">
+      <div class="head">
+        <div>
+          <h2 id="looks">Six looks, one dial</h2>
+          <p style="margin-top:14px">Change the whole app, not just a colour. Your share cards follow.</p>
+        </div>
+        <div class="arrows">
+          <button id="prev" type="button" aria-label="Previous look">&larr;</button>
+          <button id="next" type="button" aria-label="Next look">&rarr;</button>
+        </div>
+      </div>
+      <div class="rail" id="rail"></div>
+    </section>
+  </div>
+</div>
+
 <div class="wrap">
   <section aria-labelledby="yours" class="promises">
     <div>
-      <h2 class="heading" id="yours">Your days stay yours</h2>
+      <h2 id="yours">Your days stay yours</h2>
       <ul>
-        <li><b>01</b><span>Friends see your songs, never your rating.</span></li>
-        <li><b>02</b><span>Notes are private unless you choose to share one.</span></li>
-        <li><b>03</b><span>No ads, no tracking, no location. Stored on servers in London.</span></li>
-        <li><b>04</b><span>Download everything, or delete your account, any time.</span></li>
+        <li><span>Friends see your songs. Never your mood or your notes.</span></li>
+        <li><span>Mark any song Just for me and it stays off friends' screens.</span></li>
+        <li><span>No ads, no tracking, no location. Stored on servers in London.</span></li>
+        <li><span>Download everything, or delete your account, any time.</span></li>
       </ul>
-      <p class="help"><strong>Rough few days?</strong> My OST isn't a crisis service. In the UK, call Samaritans free, any time, on <a href="tel:116123">116&nbsp;123</a>. In the US, call or text <a href="tel:988">988</a>.</p>
     </div>
-    <div class="day">
-      <img src="img/card-riso-day.jpg" alt="Riso day card showing one song" width="405" height="720" loading="lazy">
-    </div>
+    <p class="help"><strong>Rough few days?</strong>My OST isn't a crisis service. In the UK, call Samaritans free, any time, on <a href="tel:116123">116&nbsp;123</a>. In the US, call or text <a href="tel:988">988</a>.</p>
   </section>
 
   <div class="final">
-    <h2 class="heading">Press play on today</h2>
+    <h2>Press play on today</h2>
     <p class="who">On iPhone. For ages 18 and over in the UK and US.</p>
     <div class="get">
-      <a class="store" href="/get">
-        <span><small>Coming soon to the</small>App Store</span>
-      </a>
-      <div class="ticket">
-        <img src="qr.svg" alt="QR code that opens My OST on the App Store">
-        <p><strong>On your laptop?</strong>Scan with your iPhone camera.</p>
-      </div>
+      <a class="store" href="/get"><span><small>Coming soon to the</small>App Store</span></a>
     </div>
   </div>
 
@@ -369,9 +333,32 @@ footer a { text-underline-offset: 3px; }
     <nav aria-label="Legal"><a href="/privacy">Privacy notice</a><a href="/terms">Terms of use</a><a href="/health-data">Consumer health data</a><a href="mailto:privacy@myost.co.uk">Contact</a></nav>
   </footer>
 </div>
+
+<script>
+{
+  const looks = [
+    ["hifi", "Hi-fi", "A black knob on a printed scale.", "A black knob with an orange pointer on a printed scale"],
+    ["riso", "Riso zine", "Pink and blue, printed slightly off.", "A pink riso-printed dial with a paper pointer"],
+    ["radio", "Late-night radio", "A backlit dial on an old radio.", "An old radio's backlit dial glass with stations for each mood"],
+    ["y2k", "Y2K player", "A desktop music player, around 2000.", "A blue desktop music player window with a green LCD"],
+    ["glass", "Liquid glass", "Frosted panes over colour.", "A frosted glass dial over coral and magenta glows"],
+    ["dots", "Dot matrix", "Teal pixels on a dark display.", "A dial drawn in rings of teal dots"]
+  ];
+  const rail = document.getElementById("rail");
+  rail.innerHTML = looks.map(([id, name, line, alt]) =>
+    `<figure class="look"><div class="phone"><img src="img/look-${id}.jpg" alt="My OST in ${name}: ${alt}" width="507" height="1100" loading="lazy"></div><figcaption><b>${name}</b><span>${line}</span></figcaption></figure>`
+  ).join("");
+  const step = d => rail.scrollBy({ left: d * (rail.querySelector(".look").offsetWidth + 24), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  document.getElementById("prev").addEventListener("click", () => step(-1));
+  document.getElementById("next").addEventListener("click", () => step(1));
+  rail.tabIndex = 0;
+  rail.setAttribute("aria-label", "The six looks");
+  rail.addEventListener("keydown", e => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
+}
+</script>
 <script>
 // The "try it" dial: works without the animation library (CSS springs the needle).
-(() => {
+{
   const crates = {
     binfire_wallow: [["Motion Sickness", "Phoebe Bridgers"], ["drivers license", "Olivia Rodrigo"], ["Skinny Love", "Bon Iver"], ["Someone Like You", "Adele"]],
     binfire_lift: [["Dancing On My Own", "Robyn"], ["Mr. Blue Sky", "Electric Light Orchestra"], ["Good as Hell", "Lizzo"], ["Shake It Off", "Taylor Swift"]],
@@ -384,32 +371,36 @@ footer a { text-underline-offset: 3px; }
   const moods = ["binfire", "rough", "alright", "good", "best day ever"];
   const keys = ["binfire", "rough", "alright", "good", "best_day_ever"];
   const angles = [-120, -60, 0, 60, 120];
-  // Riso inks: sleeve colour, record colour, text colour.
-  const inks = [["#0078bf", "#ff48b0", "#fff"], ["#ff48b0", "#0078bf", "#fff"], ["#ffe800", "#ff48b0", "#0078bf"], ["#00a95c", "#ffe800", "#fff"], ["#ff6c2f", "#0078bf", "#fff"], ["#765ba7", "#ffe800", "#fff"]];
+  // Hi-fi blocks: sleeve colour, record colour, text colour.
+  const inks = [["#ff5a1f", "#1a1918", "#1a1918"], ["#eae6df", "#ff5a1f", "#1a1918"], ["#3a3733", "#ff5a1f", "#eae6df"], ["#b8b2a7", "#1a1918", "#1a1918"], ["#262421", "#eae6df", "#eae6df"], ["#12110f", "#ff5a1f", "#eae6df"]];
   const sleeve = (el, title, i) => {
-    const [c, k, ink] = inks[i % inks.length];
-    el.style.setProperty("--c", c); el.style.setProperty("--k", k); el.style.setProperty("--ink", ink);
+    const [c, k, t] = inks[i % inks.length];
+    el.style.setProperty("--c", c); el.style.setProperty("--k", k); el.style.setProperty("--t", t);
     el.querySelector("span").textContent = title;
   };
 
   const svg = document.querySelector(".dial"), needle = svg.querySelector(".needle-g");
   const ns = "http://www.w3.org/2000/svg";
-  for (let a = -135; a <= 135; a += 9) {
-    const r = (a - 90) * Math.PI / 180, big = angles.includes(a) || a % 45 === 0;
-    const l = document.createElementNS(ns, "line");
-    const r1 = 140, r2 = big ? 156 : 150;
+  for (let a = -135; a <= 135; a += 6) {
+    const r = (a - 90) * Math.PI / 180, big = angles.includes(a);
+    const l = document.createElementNS(ns, "line"), r1 = 140, r2 = big ? 158 : 147;
     l.setAttribute("x1", 200 + r1 * Math.cos(r)); l.setAttribute("y1", 200 + r1 * Math.sin(r));
     l.setAttribute("x2", 200 + r2 * Math.cos(r)); l.setAttribute("y2", 200 + r2 * Math.sin(r));
-    l.setAttribute("stroke", "var(--blue)"); l.setAttribute("stroke-width", big ? 5 : 3); l.setAttribute("stroke-linecap", "round");
+    l.setAttribute("stroke", big ? "#eae6df" : "#4a463f"); l.setAttribute("stroke-width", big ? 3 : 1.5); l.setAttribute("stroke-linecap", "round");
     svg.querySelector("#ticks").append(l);
   }
+  const lamps = angles.map((a) => {
+    const r = (a - 90) * Math.PI / 180, c = document.createElementNS(ns, "circle");
+    c.setAttribute("cx", 200 + 130 * Math.cos(r)); c.setAttribute("cy", 200 + 130 * Math.sin(r)); c.setAttribute("r", 5);
+    c.setAttribute("class", "lamp"); svg.querySelector("#ticks").append(c);
+    return c;
+  });
   const words = moods.map((m, i) => {
     const r = (angles[i] - 90) * Math.PI / 180, t = document.createElementNS(ns, "text");
-    // Side labels hang off the outside of the ticks so they never sit on them.
     const side = Math.sign(angles[i]), low = Math.abs(angles[i]) > 90;
-    t.setAttribute("x", 200 + 176 * Math.cos(r) + side * 6); t.setAttribute("y", 200 + 176 * Math.sin(r) + (low ? 24 : 7));
+    t.setAttribute("x", low ? 200 + 150 * Math.cos(r) + side * 4 : 200 + 176 * Math.cos(r) + side * 6);
+    t.setAttribute("y", 200 + 176 * Math.sin(r) + (low ? 24 : 7));
     t.setAttribute("text-anchor", side > 0 ? "start" : side < 0 ? "end" : "middle");
-    if (low) t.setAttribute("x", 200 + 150 * Math.cos(r) + side * 4);
     t.textContent = m;
     svg.querySelector("#words").append(t);
     return t;
@@ -438,6 +429,7 @@ footer a { text-underline-offset: 3px; }
     if (i === pos && !force) return;
     pos = i; turn = 0;
     words.forEach((w, j) => w.classList.toggle("on", j === i));
+    lamps.forEach((l, j) => l.classList.toggle("on", j === i));
     document.querySelector(".mood").textContent = moods[i];
     svg.setAttribute("aria-valuenow", i); svg.setAttribute("aria-valuetext", moods[i]);
     modeBox.classList.toggle("off", i >= 2);
@@ -475,10 +467,10 @@ footer a { text-underline-offset: 3px; }
     turn = 0; deal();
   });
   document.querySelector(".again").addEventListener("click", deal);
-  words[2].classList.add("on");
+  words[2].classList.add("on"); lamps[2].classList.add("on");
   sleeve(tix.querySelector(".sleeve"), "Pink + White", 2);
 
-  // The river: every song as a riso sleeve, two rows, doubled so the loop is seamless.
+  // The river: every song as a sleeve, two rows, doubled so the loop is seamless.
   const all = Object.values(crates).flat().map(([t]) => t);
   document.querySelectorAll(".river .row").forEach((row, r) => {
     const titles = r ? all.slice().reverse() : all;
@@ -490,7 +482,7 @@ footer a { text-underline-offset: 3px; }
       row.append(el);
     });
   });
-})();
+}
 </script>
 <script type="module">
 // Extras only. If this library never loads, nothing on the page is hidden.
@@ -498,26 +490,24 @@ import { animate, inView, scroll } from "https://cdn.jsdelivr.net/npm/motion@11.
 window.motionAnimate = animate;
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const soft = { type: "spring", stiffness: 120, damping: 18 };
-
-  // The hero cards lean towards the pointer.
-  const fan = document.querySelector(".fan");
+  // The hero phone and card lean towards the pointer.
+  const stage = document.querySelector(".stage");
   if (matchMedia("(hover: hover)").matches) {
-    fan.addEventListener("pointermove", (e) => {
-      const r = fan.getBoundingClientRect();
+    stage.addEventListener("pointermove", (e) => {
+      const r = stage.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      document.querySelectorAll(".fan img").forEach((img, i) => {
-        const depth = [14, 14, 22][i];
-        animate(img, { x: x * depth, y: y * depth, rotateY: x * 10, rotateX: -y * 10 }, soft);
-      });
+      animate(".stage .phone", { x: x * 12, y: y * 12, rotateY: x * 8, rotateX: -y * 8 }, soft);
+      animate(".stage .card", { x: x * 24, y: y * 24, rotate: 6 }, soft);
     });
-    fan.addEventListener("pointerleave", () => animate(".fan img", { x: 0, y: 0, rotateX: 0, rotateY: 0 }, soft));
+    stage.addEventListener("pointerleave", () => {
+      animate(".stage .phone", { x: 0, y: 0, rotateX: 0, rotateY: 0 }, soft);
+      animate(".stage .card", { x: 0, y: 0, rotate: 6 }, soft);
+    });
   }
-
-  // Scroll-linked: the step dial's needle sweeps, the day card tilts, the strips drift.
+  // Scroll-linked: the step dial's needle sweeps, the strips drift.
   const linked = (sel, kf, target) => scroll(animate(sel, kf, { ease: "linear" }), { target: document.querySelector(target), offset: ["start end", "end start"] });
-  linked(".needle", { rotate: [-110, 20] }, ".steps");
-  linked(".promises .day img", { rotate: [-8, 5], y: [60, -60] }, ".promises .day");
-  linked(".crates", { x: [40, -40] }, ".crates");
+  linked(".needle", { rotate: [-110, 110] }, ".steps");
+  linked(".roll", { x: [40, -40] }, ".roll");
   linked(".river", { x: [100, -100] }, ".river");
   inView(".dial", () => { animate(".dial", { rotate: [-30, 0], scale: [0.85, 1] }, { type: "spring", stiffness: 260, damping: 20 }); });
 }
