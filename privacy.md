@@ -3,7 +3,7 @@ title: My OST privacy notice
 ---
 # Privacy notice
 
-Last updated: 26 December 2026. Version 17.
+Last updated: 30 December 2026. Version 18.
 
 My OST is run by Victor Cintron, trading as My OST, a sole trader in the UK ("we"). We are the data controller, registered with the Information Commissioner's Office as ZC328884. Contact: privacy@myost.co.uk.
 
@@ -12,24 +12,28 @@ My OST is run by Victor Cintron, trading as My OST, a sole trader in the UK ("we
 - **Your display name**, shown only to friends you invite.
 - **Your music app**, so songs open in the right place.
 - **That you confirmed you're 18 or over**, and when. We check your date of birth on your phone and never store it.
-- **How you rate your day** (and whether you chose "wallow" or "lift me up"), up to three times a day with the time
-  of each, the songs you got, and **any notes you add**. This can say something about your mental health, so we treat it as health data and ask for your explicit
+- **How you rate your day** (and whether you chose "wallow" or "lift me up"), up to ten times a day ("moments") with
+  the time of each, the songs you got, whether the dial chose each song or you picked it, and **any notes you add**. This can say something about your mental health, so we treat it as health data and ask for your explicit
   consent first.
 - **👍 or 👎 on a song you got, only if you tap one.** It's private like your notes: friends never see it. A 👎
   song isn't given to you again. We only ever look at totals for songs at least 5 people have voted on, to spot
   songs that don't belong.
-- **A song you pick for your day, only if you choose to**: instead of the dial's song, you can make today's song one
-  you search for or catch. It's then your song for the day, so friends see it like any daily song. To choose songs for
+- **A song you pick, only if you choose to**: instead of the dial's song, you can add a song you search for or catch
+  as one of the day's moments. Friends see it like any other moment, unless you mark it Just for me. To choose songs for
   the library we may look at how many people picked a song, only once 5 or more have. You can find it two ways:
   - **Search**: the words you type go to Apple's public music catalogue to find the song.
   - **Share → My OST** from another app: your phone opens the shared link (for example the Spotify page) to read the
     song's name, then finds it in Apple's catalogue. Only that link is opened, and nothing is sent to us until you
-    choose to make it today's song.
+    choose to add it.
   - **Listen and find it**: the app listens through your microphone for up to 15 seconds and Apple's Shazam
     service identifies the song from an audio fingerprint (a summary of the sound, not a recording). Nothing is
     recorded or kept.
-- **Friends**: who you're friends with, songs you send and get, reactions (from a set of emoji chosen by My OST) you give and get on daily
-  songs, invites, blocks, and reports you make.
+- **Just for me**: which of your moments you keep from friends. This can hint at how your day went, so it's never in
+  tap counts.
+- **Your week choices**: songs you take off a week's mixtape for friends, whether you kept a week to yourself, and
+  when you said Looks good.
+- **Friends**: who you're friends with, songs you send and get, reactions (from a set of emoji chosen by My OST) you
+  give and get on songs, invites, blocks, and reports you make.
 - **Your phone's notification address, only if you turn notifications on**: a code from Apple that lets us send
   "Sam sent you a song" or "Sam is now your friend" to your phone, and which of those you want. Notifications never
   mention how your day went, your notes or your songs. The address is deleted when you sign out or delete your
@@ -58,8 +62,12 @@ nothing. Nobody else sees it, it's never in tap counts, and deleting your accoun
   or in iPhone Settings.
 
 ## Who can see what
-- **Friends** see your display name and the songs you get each day (up to three). They never see your ratings, your
-  notes or when you spun.
+- **Friends** see your display name and your songs as you add them (up to ten a day), except any you mark Just for
+  me. They never see your ratings, your notes or the time of each song. A song can still hint at how your day went:
+  if that worries you, mark it Just for me, pick a different song, or remove friends.
+- **Your week**: each week's songs go to friends as a mixtape when you say Looks good, or on Monday at 6pm, unless you
+  keep it to yourself. Songs you take off stay off it. Friends could already see these songs day by day, so nothing
+  new is shared.
   While we trial streaks, a friend also sees how many days in a row you've sent each other a song.
 - **Nobody else** in the app can find you. Friends join by invite code only, typed in or from an invite link
   (`myost.co.uk/invite#…`). The code sits after the `#`, so it's never sent to our website, and adding a friend

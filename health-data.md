@@ -3,7 +3,7 @@ title: My OST consumer health data privacy policy
 ---
 # Consumer health data privacy policy
 
-Last updated: 18 December 2026.
+Last updated: 30 December 2026.
 
 This policy is for people in the US. It's required by Washington's My Health My Data Act and similar laws in other
 states, such as Nevada's. It sits alongside our [privacy notice](/privacy), which covers everything else.
@@ -38,8 +38,8 @@ account in Settings. The app can't work without your ratings, so we can't keep t
 ## Who we share it with
 - **Nobody**, apart from the company that stores it for us.
 - **Supabase** stores it for us in London, UK, and may only use it to run My OST.
-- **Friends** see the song for your day, but never your rating or your notes. A song can still hint at a mood. If
-  that worries you, you can pick a different song for the day, or remove friends.
+- **Friends** see your songs as you add them, but never your rating or your notes. A song can still hint at a mood.
+  If that worries you, you can mark it Just for me, pick a different song, or remove friends.
 
 ## Your rights
 You can:
