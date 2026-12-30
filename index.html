@@ -36,7 +36,9 @@ header { display: flex; justify-content: space-between; align-items: center; pad
 .date { font-family: var(--mono); font-weight: 500; font-size: 15px; background: var(--orange); color: var(--paper); padding: 8px 14px; border-radius: 4px; }
 
 /* Hero */
-.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 56px; align-items: center; padding: 32px 0 96px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 72px 56px; align-items: center; padding: 32px 0 96px; }
+.hero h1, .herotext { align-self: end; }
+.herotext .lede { margin-top: 0; }
 .hero h1 { font-size: clamp(64px, 11vw, 148px); letter-spacing: -.055em; line-height: .86; }
 .hero h1 > span:last-child { display: block; font-weight: 600; font-size: .62em; letter-spacing: -.04em; }
 .lede { font-size: clamp(20px, 2.3vw, 26px); line-height: 1.3; margin: 36px 0 12px; max-width: 26ch; font-weight: 600; }
@@ -119,9 +121,8 @@ footer nav { display: flex; gap: 22px; flex-wrap: wrap; }
 footer a { text-underline-offset: 3px; }
 
 /* The dial as the hero */
-.herodial { display: grid; justify-items: center; gap: 22px; }
-.herodial .songcard { justify-items: center; width: 100%; }
-.herodial .dial { width: min(100%, 460px); }
+.hero .songcard { justify-items: center; width: 100%; max-width: 480px; justify-self: center; }
+.hero .dial { width: min(100%, 460px); }
 .hint { font: 500 14px var(--mono); color: var(--dim); margin: 0; }
 
 /* Cards row */
@@ -202,11 +203,13 @@ footer a { text-underline-offset: 3px; }
 .final .who { white-space: nowrap; font-size: min(17px, calc((100vw - 40px) / 23.5)); }
 
 @media (max-width: 860px) {
+  .modes.off { display: none; }  /* One column: no empty gap where Wallow and Lift me up wait. */
   .try { grid-template-columns: 1fr; gap: 28px; }
   .songcard { justify-items: center; }
   .river .sleeve { width: 128px; height: 128px; font-size: 16px; }
   .hero, .promises { grid-template-columns: 1fr; }
   .hero { padding: 16px 0 64px; gap: 24px; }
+  .herotext .lede { margin-top: 12px; }
   .steps { grid-template-columns: 1fr; }
   section { padding: 72px 0; }
 }
@@ -223,8 +226,8 @@ footer a { text-underline-offset: 3px; }
 
   <main>
     <div class="hero">
-      <div>
-        <h1><span class="w">my</span> <span class="w">OST</span><span>the soundtrack to your life</span></h1>
+      <h1><span class="w">my</span> <span class="w">OST</span><span>the soundtrack to your life</span></h1>
+      <div class="herotext">
         <p class="lede">A day in music, not a diary.</p>
         <p class="sub">Turn the dial to how you feel and get a song that fits, or add one you've found. Up to ten a day. Friends see your songs, and every week becomes a mixtape.</p>
         <div class="get">
@@ -235,7 +238,6 @@ footer a { text-underline-offset: 3px; }
           </div>
         </div>
       </div>
-      <div class="herodial">
     <div class="dialbox">
       <svg class="dial" viewBox="-60 0 520 345" role="slider" tabindex="0" aria-label="How are you feeling?" aria-valuemin="0" aria-valuemax="4" aria-valuenow="2" aria-valuetext="alright">
         <g id="ticks"></g>
@@ -261,7 +263,6 @@ footer a { text-underline-offset: 3px; }
       </div>
       <button type="button" class="again">Press play again</button>
     </div>
-      </div>
     </div>
   </main>
 </div>
