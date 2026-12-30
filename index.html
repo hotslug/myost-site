@@ -60,10 +60,12 @@ header { display: flex; justify-content: space-between; align-items: center; pad
   background: linear-gradient(145deg, #3d3a35, #12110f); box-shadow: 0 40px 80px -30px #000, inset 0 0 0 1px #4a463f;
 }
 .phone img { width: 100%; height: 100%; object-fit: cover; border-radius: 12.5% / 5.8%; }
-.stage .card {
-  position: absolute; right: -2%; bottom: 0; width: 42%; border-radius: 8px; transform: rotate(6deg);
-  box-shadow: 0 30px 60px -20px #000;
-}
+/* Day, week and month cards fanned around the phone, all one size */
+.stage .card { position: absolute; width: 38%; border-radius: 8px; box-shadow: 0 30px 60px -20px #000; }
+.stage .day { left: -4%; bottom: 4%; transform: rotate(-9deg); z-index: -1; }
+.stage .month { right: -6%; bottom: 14%; transform: rotate(13deg); z-index: -1; }
+.stage .week { right: 2%; bottom: 0; transform: rotate(5deg); }
+.stage { isolation: isolate; }
 
 /* Rolling strip: the dial's moods, like a tape running past the heads */
 .roll { overflow: hidden; border-block: 1px solid var(--line); background: var(--well); }
@@ -115,6 +117,20 @@ section { padding: 96px 0; }
 footer { padding: 28px 0 44px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 15px; color: var(--dim); }
 footer nav { display: flex; gap: 22px; flex-wrap: wrap; }
 footer a { text-underline-offset: 3px; }
+
+/* The dial as the hero */
+.herodial { display: grid; justify-items: center; gap: 22px; }
+.herodial .songcard { justify-items: center; width: 100%; }
+.herodial .dial { width: min(100%, 460px); }
+.hint { font: 500 14px var(--mono); color: var(--dim); margin: 0; }
+
+/* Cards row */
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 3vw, 36px); }
+.trio figure { margin: 0; }
+.trio img { border-radius: 10px; box-shadow: 0 30px 60px -30px #000; }
+.trio figure:nth-child(1) img { transform: rotate(-3deg); }
+.trio figure:nth-child(3) img { transform: rotate(3deg); }
+.trio figcaption { margin-top: 18px; text-align: center; font: 500 15px var(--mono); color: var(--dim); }
 
 /* Try the dial: the hi-fi knob, clicking to each mood */
 .try { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 56px; align-items: center; }
@@ -172,6 +188,8 @@ footer a { text-underline-offset: 3px; }
   .sub, .hero .get { animation: rise .7s cubic-bezier(.2, .8, .2, 1) .55s backwards; }
   .stage .phone { animation: deal 1s cubic-bezier(.34, 1.3, .64, 1) .2s backwards; }
   .stage .card { animation: deal 1s cubic-bezier(.34, 1.3, .64, 1) .45s backwards; }
+  .stage .month { animation-delay: .55s; }
+  .stage .week { animation-delay: .65s; }
   .disc { animation: spin 3s linear infinite; }
   .reel { animation: spin 2.4s linear infinite; }
   .river .row { animation: roll 70s linear infinite; }
@@ -217,9 +235,32 @@ footer a { text-underline-offset: 3px; }
           </div>
         </div>
       </div>
-      <div class="stage">
-        <div class="phone"><img src="img/look-hifi.jpg" alt="My OST on an iPhone: a black knob on a printed scale from binfire to best day ever, pointing at alright, with Press play and I've got a song below" width="507" height="1100"></div>
-        <img class="card" src="img/card-hifi-week.jpg" alt="Hi-fi mixtape card listing a week of songs" width="405" height="720">
+      <div class="herodial">
+    <div class="dialbox">
+      <svg class="dial" viewBox="-60 0 520 345" role="slider" tabindex="0" aria-label="How are you feeling?" aria-valuemin="0" aria-valuemax="4" aria-valuenow="2" aria-valuetext="alright">
+        <g id="ticks"></g>
+        <circle cx="200" cy="200" r="124" fill="#0d0c0b"/>
+        <circle class="rim" cx="200" cy="200" r="108" fill="url(#knob)" stroke="#4a463f" stroke-width="1.5"/>
+        <defs><radialGradient id="knob" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#3a3733"/><stop offset="1" stop-color="#151413"/></radialGradient></defs>
+        <circle cx="200" cy="200" r="84" fill="none" stroke="#2a2825" stroke-width="1.5"/>
+        <circle cx="200" cy="200" r="60" fill="none" stroke="#2a2825" stroke-width="1.5"/>
+        <g class="needle-g"><rect x="196" y="104" width="8" height="72" rx="4" fill="#ff5a1f"/></g>
+        <g id="words"></g>
+      </svg>
+      <p class="hint">Turn it. A person picked every song.</p>
+      <span class="mood" aria-hidden="true">alright</span>
+      <div class="modes off" role="group" aria-label="On a hard day">
+        <button type="button" data-mode="wallow" aria-pressed="true">Wallow</button>
+        <button type="button" data-mode="lift" aria-pressed="false">Lift me up</button>
+      </div>
+    </div>
+    <div class="songcard" aria-live="polite">
+      <div class="tix">
+        <div class="sleeve" aria-hidden="true"><span></span></div>
+        <div><span class="label">Your song</span><h3>Pink + White</h3><p>Frank Ocean</p></div>
+      </div>
+      <button type="button" class="again">Press play again</button>
+    </div>
       </div>
     </div>
   </main>
@@ -254,36 +295,19 @@ footer a { text-underline-offset: 3px; }
     </ol>
   </section>
 
-  <section aria-labelledby="try" class="try">
+  <section aria-labelledby="cards" class="cardrow">
     <div class="head">
-      <h2 id="try">Go on, try it</h2>
-      <p>Turn the dial to how you feel. A person picked every song for every spot on it.</p>
+      <h2 id="cards">A card for every day, week and month</h2>
+      <p>Share one to your story or keep it. Songs only, never how you felt.</p>
     </div>
-    <div class="dialbox">
-      <svg class="dial" viewBox="-60 0 520 345" role="slider" tabindex="0" aria-label="How are you feeling?" aria-valuemin="0" aria-valuemax="4" aria-valuenow="2" aria-valuetext="alright">
-        <g id="ticks"></g>
-        <circle cx="200" cy="200" r="124" fill="#0d0c0b"/>
-        <circle class="rim" cx="200" cy="200" r="108" fill="url(#knob)" stroke="#4a463f" stroke-width="1.5"/>
-        <defs><radialGradient id="knob" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#3a3733"/><stop offset="1" stop-color="#151413"/></radialGradient></defs>
-        <circle cx="200" cy="200" r="84" fill="none" stroke="#2a2825" stroke-width="1.5"/>
-        <circle cx="200" cy="200" r="60" fill="none" stroke="#2a2825" stroke-width="1.5"/>
-        <g class="needle-g"><rect x="196" y="104" width="8" height="72" rx="4" fill="#ff5a1f"/></g>
-        <g id="words"></g>
-      </svg>
-      <span class="mood" aria-hidden="true">alright</span>
-      <div class="modes off" role="group" aria-label="On a hard day">
-        <button type="button" data-mode="wallow" aria-pressed="true">Wallow</button>
-        <button type="button" data-mode="lift" aria-pressed="false">Lift me up</button>
-      </div>
-    </div>
-    <div class="songcard" aria-live="polite">
-      <div class="tix">
-        <div class="sleeve" aria-hidden="true"><span></span></div>
-        <div><span class="label">Your song</span><h3>Pink + White</h3><p>Frank Ocean</p></div>
-      </div>
-      <button type="button" class="again">Press play again</button>
+    <div class="trio">
+      <figure><img src="img/card-hifi-day.jpg" alt="Hi-fi day card showing one song" width="720" height="1280" loading="lazy"><figcaption>Day</figcaption></figure>
+      <figure><img src="img/card-hifi-week.jpg" alt="Hi-fi mixtape card listing a week of songs" width="720" height="1280" loading="lazy"><figcaption>Week</figcaption></figure>
+      <figure><img src="img/card-hifi-month.jpg" alt="Hi-fi monthly mix card with a wall of the month's songs" width="720" height="1280" loading="lazy"><figcaption>Month</figcaption></figure>
     </div>
   </section>
+
+
 </div>
 
 <div class="river" aria-hidden="true"><div class="row"></div><div class="row"></div></div>
@@ -492,16 +516,14 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const soft = { type: "spring", stiffness: 120, damping: 18 };
   // The hero phone and card lean towards the pointer.
   const stage = document.querySelector(".stage");
-  if (matchMedia("(hover: hover)").matches) {
+  if (stage && matchMedia("(hover: hover)").matches) {
     stage.addEventListener("pointermove", (e) => {
       const r = stage.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
       animate(".stage .phone", { x: x * 12, y: y * 12, rotateY: x * 8, rotateX: -y * 8 }, soft);
-      animate(".stage .card", { x: x * 24, y: y * 24, rotate: 6 }, soft);
     });
     stage.addEventListener("pointerleave", () => {
       animate(".stage .phone", { x: 0, y: 0, rotateX: 0, rotateY: 0 }, soft);
-      animate(".stage .card", { x: 0, y: 0, rotate: 6 }, soft);
     });
   }
   // Scroll-linked: the step dial's needle sweeps, the strips drift.
