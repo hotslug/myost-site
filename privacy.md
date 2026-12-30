@@ -19,7 +19,9 @@ My OST is run by Victor Cintron, trading as My OST, a sole trader in the UK ("we
   song isn't given to you again. We only ever look at totals for songs at least 5 people have voted on, to spot
   songs that don't belong.
 - **A song you pick, only if you choose to**: instead of the dial's song, you can add a song you search for or catch
-  as one of the day's moments. Friends see it like any other moment, unless you mark it Just for me. To choose songs for
+  as one of the day's moments. Friends see it only if the song is in My OST's library (and you haven't marked it Just
+  for me). A song from outside the library stays with you: it's on your own screens and any card you share, but
+  never on friends' screens and it can't be sent as a gift. To choose songs for
   the library we may look at how many people picked a song, only once 5 or more have. You can find it two ways:
   - **Search**: the words you type go to Apple's public music catalogue to find the song.
   - **Share → My OST** from another app: your phone opens the shared link (for example the Spotify page) to read the
@@ -63,7 +65,8 @@ nothing. Nobody else sees it, it's never in tap counts, and deleting your accoun
 
 ## Who can see what
 - **Friends** see your display name and your songs as you add them (up to ten a day), except any you mark Just for
-  me. They never see your ratings, your notes or the time of each song. A song can still hint at how your day went:
+  me and any song you picked from outside My OST's library. They never see your ratings, your notes or the time of
+  each song. A song can still hint at how your day went:
   if that worries you, mark it Just for me, pick a different song, or remove friends.
 - **Your week**: each week's songs go to friends as a mixtape when you say Looks good, or on Monday at 6pm, unless you
   keep it to yourself. Songs you take off stay off it. Friends could already see these songs day by day, so nothing
