@@ -3,7 +3,7 @@ title: My OST terms of use
 ---
 # Terms of use
 
-Last updated: 16 December 2026.
+Last updated: 31 December 2026.
 
 My OST is run by Victor Cintron, trading as My OST, a sole trader in the UK. Questions: hello@myost.co.uk. Your data: privacy@myost.co.uk.
 
@@ -24,6 +24,17 @@ My OST picks songs. It can't help in an emergency. If you're struggling:
 Don't use your display name or songs you send to bully, threaten or harass anyone, share illegal or sexual content, pretend to be
 someone else, or spam. You can report and block any friend in the app. We read every report and may remove accounts
 that break these rules.
+
+## Songs you pick
+Songs you pick from Apple's catalogue are shown to your friends. Don't pick songs to bully, threaten or harass
+anyone. Songs Apple marks explicit stay off your friends' screens until we've checked them.
+
+## Reports and takedowns
+We check songs people pick, and every report, at least once a week, and reported songs within a day. We take down
+illegal content and songs that promote suicide, self-harm or eating disorders: your friends stop seeing them, and
+you keep them on your own screens. You can report any friend, or one of their songs, from their page. If you think
+we got a takedown or a report wrong, email hello@myost.co.uk with "Complaint" in the subject: we'll reply within 14
+days. The person responsible for keeping My OST safe under the UK's Online Safety Act is the sole trader named above.
 
 ## Your content
 Your notes are yours. You let us store them so the app can show them to you. Nobody else sees them.
